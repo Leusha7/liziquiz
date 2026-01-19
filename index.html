@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>საკანონმდებლო — ტესტი</title>
+<style>
+:root{
+  --bg:#f6f7fb; --card:#ffffff; --text:#0f172a; --muted:#475569; --line:#e5e7eb;
+  --accent:#2563eb; --ok:#16a34a; --bad:#dc2626; --warn:#d97706;
+  --r:18px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+.wrap{max-width:920px;margin:0 auto;padding:16px}
+.top{background:linear-gradient(180deg,#ffffff,rgba(255,255,255,.72));border:1px solid var(--line);border-radius:22px;padding:14px;position:sticky;top:10px;z-index:5;backdrop-filter:blur(8px)}
+.h1{font-weight:950;letter-spacing:.2px;font-size:18px;margin:0;text-align:center}
+.sub{margin:6px 0 0 0;color:var(--muted);font-size:13px;line-height:1.35;text-align:center}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:12px}
+.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 10px;display:flex;gap:8px;align-items:center}
+.pill input{border:0;outline:0;font-size:14px;min-width:220px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 12px;font-weight:800;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.progressWrap{margin-top:12px;border:1px solid var(--line);border-radius:999px;background:#fff;overflow:hidden}
+.progress{height:10px;width:0;background:var(--accent)}
+.small{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 10px 30px rgba(15,23,42,.06)}
+.qhead{display:flex;gap:10px;align-items:flex-start}
+.qnum{width:34px;height:34px;border-radius:12px;background:rgba(37,99,235,.12);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:950}
+.qtitle{font-weight:900;line-height:1.28}
+.qdesc{margin-top:6px;color:var(--muted);font-size:13px;line-height:1.35}
+.qnote{margin-top:6px;color:var(--muted);font-size:12px}
+.sectionTitle{margin-top:12px;font-weight:900;font-size:13px}
+.stmts{margin-top:8px;border:1px dashed var(--line);border-radius:16px;padding:12px;background:rgba(15,23,42,.02);font-size:15px;line-height:1.45}
+.srow{display:flex;gap:10px;margin:8px 0;align-items:flex-start}
+.srow .r{min-width:40px;font-weight:950;color:var(--muted);font-size:14px}
+.srow .t{margin:0;flex:1;line-height:1.45;font-size:15px}
+.answers{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:16px;padding:10px;background:#fff;cursor:pointer}
+.opt:hover{border-color:#cbd5e1}
+.opt input{margin-top:3px}
+.prefix{min-width:28px;font-weight:900;color:var(--muted)}
+.opt.correct{border-color: rgba(22,163,74,.45); background: rgba(22,163,74,.06)}
+.opt.wrong{border-color: rgba(220,38,38,.45); background: rgba(220,38,38,.06)}
+.opt.missed{border-color: rgba(217,119,6,.55); background: rgba(217,119,6,.06)}
+.warn{margin-top:10px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:16px;padding:10px;font-size:13px}
+#result{font-weight:950;text-align:center}
+.lb{list-style:none;padding:0;margin:10px 0 0 0}
+.lb li{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px;border:1px solid var(--line);border-radius:14px;margin-top:8px;background:#fff}
+.review{margin-top:14px;display:none}
+.review.show{display:block}
+.reviewItem{padding:10px;border:1px solid var(--line);border-radius:14px;margin-top:10px;background:#fff}
+.reviewItem .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.reviewItem .status{font-weight:950}
+.reviewItem .status.ok{color:var(--ok)}
+.reviewItem .status.bad{color:var(--bad)}
+.reviewItem .txt{margin-top:8px;color:var(--muted);font-size:13px;line-height:1.35}
+@media (max-width:520px){
+  .pill input{min-width:160px}
+}
+
+    /* Scroll-to-top button */
+    #toTopBtn{
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 9999;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(17,24,39,.92);
+      color: #fff;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,.18);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    #toTopBtn:hover{ transform: translateY(-1px); }
+    #toTopBtn:active{ transform: translateY(0px); }
+    
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="h1">საკანონმდებლო — ტესტი</div>
+    <p class="sub">ვორდში მონიშვნა: <b>[DB]</b> — აქვს დებულებები, <b>*</b> — სწორი პასუხი. „დასრულება“ დაითვლის სწორ/არასწორს და გაჩვენებს სად შეგეშალა.</p>
+
+    <div class="row">
+      <div class="pill">
+        <span class="small">სახელი:</span>
+        <input id="username" placeholder="მაგ: ლევანი არჩუაძე"/>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn ghost" onclick="toggleShuffle()">შერევა: <span id="shufState">გამორთ.</span></button>
+        <button class="btn ghost" onclick="resetQuiz()">განულება</button>
+        <button class="btn primary" onclick="finish()">დასრულება</button>
+      </div>
+    </div>
+
+    <div class="progressWrap" aria-label="progress">
+      <div id="progress" class="progress"></div>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <div class="small" id="progressTxt"></div>
+      <div class="small">სულ კითხვა: <b id="totalQ"></b></div>
+    </div>
+  </div>
+
+  <div class="grid" id="quiz"></div>
+
+  <div class="card" style="margin-top:14px">
+    <div id="result">ჯერ არ გაქვს შედეგი.</div>
+    <div class="small" style="text-align:center;margin-top:6px">დასრულების შემდეგ მონიშნავს სწორ/არასწორ პასუხებს და ქვემოთ გაჩვენებს ანალიზს.</div>
+  </div>
+
+  <div id="review" class="card review">
+    <div style="text-align:center;font-weight:950;margin-bottom:8px">შედეგის ანალიზი</div>
+    <div id="reviewList"></div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <div style="font-weight:950">ლიდერბორდი (TOP 10)</div>
+      <button class="btn ghost" onclick="clearLeaderboard()">გასუფთავება</button>
+    </div>
+    <ul id="leaderboard" class="lb"></ul>
+  </div>
+
+  <div class="small" style="text-align:center;margin:14px 0;color:var(--muted)">
+    მუშაობს ოფლაინ რეჟიმშიც (LocalStorage). 
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [{"select": 1, "title": "1) truncus intestinalis აგროვებს ლიმფას", "hasDB": false, "statements": [], "desc": [], "answers": ["1) gastroepiploica dextra", "2) ქვედა კიდურებიდან, მენჯის ორგანოებიდან და კედლიდან, მუცლის ღრუს კედლებიდან", "3) ჯორჯლის ზემო, ჯორჯლის ქვემო და ელენთის ვენების შეერთების შედეგად", "4) cerebri anterior"], "answerKey": 1, "needsKey": false}, {"select": 1, "title": "2) truncus bronchomediastinalis აგროვებს ლიმფას", "hasDB": false, "statements": [], "desc": [], "answers": ["1) გულმკერდის ღრუს ორგანოებიდან და კედლიდან", "2) ქვედა კიდურებიდან, მენჯის ორგანოებიდან და კედლიდან, მუცლის ღრუს კედლებიდან", "3) მარჯვენა და მარცხენა მხარ - თავის ვენების შეერთების შედეგად", "4) intercostales posteriores"], "answerKey": 0, "needsKey": false}, {"select": 1, "title": "3) truncus subclavius აგროვებს ლიმფას", "hasDB": false, "statements": [], "desc": [], "answers": ["1) sulcus obliqus", "2) თეძოს გარეთა და შიგნითა ვენების შეერთების შედეგად", "3) გულმკერდის ღრუს ორგანოებიდან და კედლიდან", "4) ზედა კიდურებიდან"], "answerKey": 3, "needsKey": false}, {"select": 1, "title": "4) truncus jugularis აგროვებს ლიმფას", "hasDB": false, "statements": [], "desc": [], "answers": ["1) sulcus obliqus", "2) მუცლის წინა კედელზე", "3) თავისა და კისრის ორგანოებიდან", "4) დიდი წვივის წინა და უკანა არტერიებად"], "answerKey": 2, "needsKey": false}, {"select": 1, "title": "5) ჩამოთვლილი ლიმფური ღეროები ჩვეულებრივ ყველა წყვილია, გარდა ერთისა, რომელიც შეიძლება იყოს 1 ან 2", "hasDB": false, "statements": [], "desc": [], "answers": ["1) მარჯვენა ზედა კიდურიდან", "2) ostia venarum pulmonalium", "3) truncus lumbalis", "4) საზარდულის იოგის დონეზე"], "answerKey": 2, "needsKey": false}, {"select": 1, "title": "6) გულმკერდის სადინარი აგროვებს ლიმფას ყველა მიდამოდან, გარდა ერთისა", "hasDB": false, "statements": [], "desc": [], "answers": ["1) obliqua ventriculi sinistri", "2) ramus palmaris superficialis", "3) აორტის ბოლქვიდან", "4) მარჯვენა ზედა კიდურიდან"], "answerKey": 3, "needsKey": false}, {"select": 1, "title": "7) გულის პარკუჭის კუნთოვან გარსს აქვს", "hasDB": false, "statements": [], "desc": [], "answers": ["1) obliqua ventriculi sinistri", "2) წინა შუასაყარის ქვედა მიდამოში", "3) დიდი წვივის წინა და უკანა არტერიებად", "4) 3 შრე"], "answerKey": 3, "needsKey": false}, {"select": 1, "title": "8) წინაგულების კუნთოვანი გარსი იქმნება კუნთოვანი ბოჭკოების", "hasDB": false, "statements": [], "desc": [], "answers": ["1) 2 შრით", "2) მომზიდველი არხის ქვედა ხვრელის დონეზე", "3) მარჯვენა და მარცხენა მხარ - თავის ვენების შეერთების შედეგად", "4) posterior atrii sinistri"], "answerKey": 0, "needsKey": false}, {"select": 1, "title": "10) გულის პარკუჭის კუნთოვანი გარსის შრეებია ყველა, გარდა ერთისა", "hasDB": false, "statements": [], "desc": [], "answers": ["1) მუცლის წინა კედელზე", "2) გარეთა ირგვლივი შრე", "3) sulcus obliqus", "4) gastroepiploica dextra"], "answerKey": 1, "needsKey": false}, {"select": 1, "title": "12) გულის ვენებს არ ეკუთვნის", "hasDB": false, "statements": [], "desc": [], "answers": ["1) posterior atrii sinistri", "2) ostia venarum pulmonalium", "3) 6 კედელი", "4) cordis posteriors"], "answerKey": 3, "needsKey": false}, {"select": 1, "title": "13) გვირგვინოვანი არტერიები გამოდიან", "hasDB": false, "statements": [], "desc": [], "answers": ["1) აორტის ბოლქვიდან", "2) 3 შრე", "3) a. subscapularis", "4) ქვედა კიდურებიდან, მენჯის ორგანოებიდან და კედლიდან, მუცლის ღრუს კედლებიდან"], "answerKey": 0, "needsKey": false}, {"select": 1, "title": "14) აორტის რკალის ტოტი არ არის", "hasDB": false, "statements": [], "desc": [], "answers": ["1) thyroidea superior", "2) დიდი წვივის წინა არტერიას", "3) გარეთა ირგვლივი შრე", "4) a. cerebri lateralis"], "answerKey": 0, "needsKey": false}, {"select": 1, "title": "15) გული მდებარეობს", "hasDB": false, "statements": [], "desc": [], "answers": ["1) წინა შუასაყარის ქვედა მიდამოში", "2) phrenicae superiores", "3) დიდი წვივის უკანა არტერიის", "4) აორტის ბოლქვიდან"], "answerKey": 0, "needsKey": false}, {"select": 1, "title": "16) sinus coronarius - ს უერთდება ყველა ვენა, გარდა ერთისა", "hasDB": false, "statements": [], "desc": [], "answers": ["1) მუცლის წინა კედელზე", "2) გულმკერდის ღრუს ორგანოებიდან და კედლიდან", "3) circumflexa ilium profunda", "4) obliqua ventriculi sinistri"], "answerKey": 3, "needsKey": false}, {"select": 1, "title": "17) sinus coronarius - ს არ უერთდება", "hasDB": false, "statements": [], "desc": [], "answers": ["1) ქვედა კიდურებიდან, მენჯის ორგანოებიდან და კედლიდან, მუცლის ღრუს კედლებიდან", "2) posterior atrii sinistri", "3) intercostales posteriores", "4) შიგნითა საუღლე და ლავიწქვეშა ვენების შეერთების შედეგად"], "answerKey": 1, "needsKey": false}, {"select": 1, "title": "18) გულის ვენებს არ ეკუთვნის", "hasDB": false, "statements": [], "desc": [], "answers": ["1) communicans anterior", "2) 6 კედელი", "3) cordis posteriors", "4) მომზიდველი არხის ქვედა ხვრელის დონეზე"], "answerKey": 2, "needsKey": false}, {"select": 1, "title": "19) გულზე აღინიშნება შემდეგი ღარები, გარდა ერთისა", "hasDB": false, "statements": [], "desc": [], "answers": ["1) obliqua ventriculi sinistri", "2) sulcus obliqus", "3) cerebri anterior", "4) a. cerebri lateralis"], "answerKey": 1, "needsKey": false}, {"select": 1, "title": "20) გულის კვებაში არ მონაწილეობს", "hasDB": false, "statements": [], "desc": [], "answers": ["1) ramus palmaris superficialis", "2) კუჭის მცირე სიმრუდეზე", "3) ramus interatrialis", "4) თავისა და კისრის ორგანოებიდან"], "answerKey": 2, "needsKey": false}, {"select": 1, "title": "21) sinus coronarius - ს უერთდება ყველა ვენა, გარდა ერთისა", "hasDB": false, "statements": [], "desc": [], "answers": ["1) circumflexa ilium profunda", "2) a. subscapularis", "3) obliqua ventriculi sinistri", "4) ხერხემლის მარჯვენა და მარცხენა არტერიების გაერთიანებით"], "answerKey": 2, "needsKey": false}, {"select": 1, "title": "22) sinus coronarius - ს არ უერთდება", "hasDB": false, "statements": [], "desc": [], "answers": ["1) communicans anterior", "2) გარეთა ირგვლივი შრე", "3) მარჯვენა და მარცხენა თეძოს საერთო ვენების შეერთების შედეგად", "4) posterior atrii sinistri"], "answerKey": 3, "needsKey": false}, {"select": 1, "title": "23) გულის ვენებს არ ეკუთვნის", "hasDB": false, "statements": [], "desc": [], "answers": ["1) cordis posteriores", "2) საზარდულის იოგის დონეზე", "3) თეძოს გარეთა და შიგნითა ვენების შეერთების შედეგად", "4) თეძოს გარეთა არტერიას"], "answerKey": 0, "needsKey": false}, {"select": 1, "title": "24) ტვინის წინა მარჯვენა და მარცხენა არტერიებს ერთმანეთთან აკავშირებს", "hasDB": false, "statements": [], "desc": [], "answers": ["1) communicans anterior", "2) a. communicans anterior", "3) intercostales posteriores", "4) დიდი წვივის უკანა არტერიის"], "answerKey": 0, "needsKey": false}, {"select": 1, "title": "25) ლავიწქვეშა არტერიის ტოტი არ არის", "hasDB": false, "statements": [], "desc": [], "answers": ["1) subscapularis", "2) დიდი წვივის წინა და უკანა არტერიებად", "3) intercostales posteriores", "4) phrenicae superiores"], "answerKey": 0, "needsKey": false}, {"select": 1, "title": "26) a.basilaris იქმნება", "hasDB": false, "statements": [], "desc": [], "answers": ["1) circumflexa ilium profunda", "2) truncus lumbalis", "3) ხერხემლის მარჯვენა და მარცხენა არტერიების გაერთიანებით", "4) obliqua ventriculi sinistri"], "answerKey": 2, "needsKey": false}, {"select": 1, "title": "27) ხერხემლის არტერიის ტოტი არ არის", "hasDB": false, "statements": [], "desc": [], "answers": ["1) cerebri anterior", "2) მუცლის წინა კედელზე", "3) წინა შუასაყარის ქვედა მიდამოში", "4) მარჯვენა ზედა კიდურიდან"], "answerKey": 0, "needsKey": false}, {"select": 1, "title": "28) სხივის არტერიის რომელი ტოტი უერთდება ნების ზედაპირულ არტერიულ რკალს?", "hasDB": false, "statements": [], "desc": [], "answers": ["1) a. subscapularis", "2) გულმკერდის ღრუს ორგანოებიდან და კედლიდან", "3) a. gastrica sinistra", "4) ramus palmaris superficialis"], "answerKey": 3, "needsKey": false}, {"select": 1, "title": "29) გულმკერდის აორტის პარიესული ტოტია", "hasDB": false, "statements": [], "desc": [], "answers": ["1) თავისა და კისრის ორგანოებიდან", "2) intercostales posteriores", "3) phrenicae superiores", "4) ostia venarum pulmonalium"], "answerKey": 1, "needsKey": false}, {"select": 1, "title": "30) გულმკერდის აორტის პარიესული ტოტია", "hasDB": false, "statements": [], "desc": [], "answers": ["1) ხერხემლის მარჯვენა და მარცხენა არტერიების გაერთიანებით", "2) v. axillaris", "3) მუცლის წინა კედელზე", "4) phrenicae superiores"], "answerKey": 3, "needsKey": false}, {"select": 1, "title": "31) გულმკერდის აორტის ვისცერული ტოტი არ არის", "hasDB": false, "statements": [], "desc": [], "answers": ["1) intercostales posteriores", "2) გარეთა ირგვლივი შრე", "3) ქვედა კიდურებიდან, მენჯის ორგანოებიდან და კედლიდან, მუცლის ღრუს კედლებიდან", "4) წინა შუასაყარის ქვედა მიდამოში"], "answerKey": 0, "needsKey": false}, {"select": 1, "title": "32) მუცლის აორტის პარიესული ტოტი არ არის:aa.", "hasDB": false, "statements": [], "desc": [], "answers": ["1) obliqua ventriculi sinistri", "2) 6 კედელი", "3) phrenicae superiores", "4) cordis posteriors"], "answerKey": 2, "needsKey": false}, {"select": 1, "title": "33) სად უკავშირდებიან ანასტომოზით ერთმანეთს ა.gastrica sinistra et a. gastrica dextra", "hasDB": false, "statements": [], "desc": [], "answers": ["1) კუჭის მცირე სიმრუდეზე", "2) 2 შრით", "3) ramus interatrialis", "4) დიდი წვივის წინა და უკანა არტერიებად"], "answerKey": 0, "needsKey": false}, {"select": 1, "title": "34) რომელ არტერიასთან ამყარებს კუჭის დიდ სიმრუდეზე ანასტომოზს gastroepiploica sinistra", "hasDB": false, "statements": [], "desc": [], "answers": ["1) ქვედა კიდურებიდან, მენჯის ორგანოებიდან და კედლიდან, მუცლის ღრუს კედლებიდან", "2) gastroepiploica dextra", "3) შიგნითა საუღლე და ლავიწქვეშა ვენების შეერთების შედეგად", "4) თავისა და კისრის ორგანოებიდან"], "answerKey": 1, "needsKey": false}, {"select": 1, "title": "35) რომელ არტერიასთან ამყარებს კუჭის მცირე სიმრუდეზე ანასტომოზს a. gastrica dextra", "hasDB": false, "statements": [], "desc": [], "answers": ["1) phrenicae superiores", "2) a. gastrica sinistra", "3) gastroepiploica dextra", "4) დიდი წვივის წინა არტერიას"], "answerKey": 1, "needsKey": false}, {"select": 1, "title": "36) თეძოს შიგნითა არტერიის ტოტია", "hasDB": false, "statements": [], "desc": [], "answers": ["1) uterina", "2) obliqua ventriculi sinistri", "3) ramus palmaris superficialis", "4) a. subscapularis"], "answerKey": 0, "needsKey": false}, {"select": 1, "title": "37) თეძოს შიგნითა არტერიის პარიესული ტოტია", "hasDB": false, "statements": [], "desc": [], "answers": ["1) ხერხემლის მარჯვენა და მარცხენა არტერიების გაერთიანებით", "2) circumflexa ilium superficialis", "3) v. axillaris", "4) uterina"], "answerKey": 1, "needsKey": false}, {"select": 1, "title": "38) )თეძოს შიგნითა არტერიის ვისცერულლი ტოტია", "hasDB": false, "statements": [], "desc": [], "answers": ["1) pudenda interna", "2) cordis posteriors", "3) phrenicae superiores", "4) 3 შრე"], "answerKey": 0, "needsKey": false}, {"select": 1, "title": "39) )a.circumflexa ilium profunda გამოეყოფა", "hasDB": false, "statements": [], "desc": [], "answers": ["1) თეძოს გარეთა არტერიას", "2) ზედა კიდურებიდან", "3) აორტის ბოლქვიდან", "4) მარჯვენა და მარცხენა თეძოს საერთო ვენების შეერთების შედეგად"], "answerKey": 0, "needsKey": false}, {"select": 1, "title": "40) სად უკავშირდებიან ერთმანეთს ანასტომოზით a. epigastrica inferior და a. epigastrica superior?", "hasDB": false, "statements": [], "desc": [], "answers": ["1) წინა შუასაყარის ქვედა მიდამოში", "2) ქვედა კიდურებიდან, მენჯის ორგანოებიდან და კედლიდან, მუცლის ღრუს კედლებიდან", "3) დიდი წვივის უკანა არტერიის", "4) მუცლის წინა კედელზე"], "answerKey": 3, "needsKey": false}, {"select": 1, "title": "41) სად გადის საზღვარი თეძოს გარეთა და ბარძაყის არტერიებს შორის", "hasDB": false, "statements": [], "desc": [], "answers": ["1) ramus interatrialis", "2) communicans anterior", "3) საზარდულის იოგის დონეზე", "4) phrenicae superiores"], "answerKey": 2, "needsKey": false}, {"select": 1, "title": "42) ბარძაყის ღრმა არტერიის ტოტი არ არის", "hasDB": false, "statements": [], "desc": [], "answers": ["1) phrenicae superiores", "2) დიდი წვივის უკანა არტერიის", "3) ზედა კიდურებიდან", "4) circumflexa ilium profunda"], "answerKey": 3, "needsKey": false}, {"select": 1, "title": "43) სად გადის საზღვარი ბარძაყის არტერიასა და მუხლქვეშა არტერიას შორის", "hasDB": false, "statements": [], "desc": [], "answers": ["1) მუცლის წინა კედელზე", "2) circumflexa ilium profunda", "3) posterior atrii sinistri", "4) მომზიდველი არხის ქვედა ხვრელის დონეზე"], "answerKey": 3, "needsKey": false}, {"select": 1, "title": "44) მუხლქვეშა არტერია იყოფა", "hasDB": false, "statements": [], "desc": [], "answers": ["1) thyroidea superior", "2) დიდი წვივის წინა და უკანა არტერიებად", "3) ქვედა კიდურებიდან, მენჯის ორგანოებიდან და კედლიდან, მუცლის ღრუს კედლებიდან", "4) ramus palmaris superficialis"], "answerKey": 1, "needsKey": false}, {"select": 1, "title": "45) a.dorsalis pedis ა.დორსალის გამოეყოფა", "hasDB": false, "statements": [], "desc": [], "answers": ["1) obliqua ventriculi sinistri", "2) a. cerebri lateralis", "3) ostia venarum pulmonalium", "4) დიდი წვივის წინა არტერიას"], "answerKey": 3, "needsKey": false}, {"select": 1, "title": "46) ტერფძირის მედიალური და ლატერალური არტერიები არის საბოლოო ტოტი", "hasDB": false, "statements": [], "desc": [], "answers": ["1) communicans anterior", "2) 3 შრე", "3) cerebri anterior", "4) დიდი წვივის უკანა არტერიის"], "answerKey": 3, "needsKey": false}, {"select": 1, "title": "47) ქვემო ღრუ ვენა - v.cava inferior იქმნება", "hasDB": false, "statements": [], "desc": [], "answers": ["1) მარჯვენა და მარცხენა თეძოს საერთო ვენების შეერთების შედეგად", "2) ostia venarum pulmonalium", "3) communicans anterior", "4) ჯორჯლის ზემო, ჯორჯლის ქვემო და ელენთის ვენების შეერთების შედეგად"], "answerKey": 0, "needsKey": false}, {"select": 1, "title": "48) თეძოს საერთო ვენა - v. Iliaca interna იქმნება", "hasDB": false, "statements": [], "desc": [], "answers": ["1) thyroidea superior", "2) ramus interatrialis", "3) შიგნითა საუღლე და ლავიწქვეშა ვენების შეერთების შედეგად", "4) თეძოს გარეთა და შიგნითა ვენების შეერთების შედეგად"], "answerKey": 3, "needsKey": false}, {"select": 1, "title": "49) უშუალოდ ქვემო ღრუ ვენას უერთდება ყველა ვენა, გარდა ერთისა", "hasDB": false, "statements": [], "desc": [], "answers": ["1) uterina", "2) a. communicans anterior", "3) აორტის ბოლქვიდან", "4) vv. uterinae"], "answerKey": 3, "needsKey": false}, {"select": 1, "title": "50) კანქვეშა ვენა არ არის", "hasDB": false, "statements": [], "desc": [], "answers": ["1) truncus lumbalis", "2) v. axillaris", "3) ქვედა კიდურებიდან, მენჯის ორგანოებიდან და კედლიდან, მუცლის ღრუს კედლებიდან", "4) subscapularis"], "answerKey": 1, "needsKey": false}, {"select": 1, "title": "51) V.brachiocephalica იქმნება", "hasDB": false, "statements": [], "desc": [], "answers": ["1) შიგნითა საუღლე და ლავიწქვეშა ვენების შეერთების შედეგად", "2) კუჭის მცირე სიმრუდეზე", "3) დიდი წვივის უკანა არტერიის", "4) vv. uterinae"], "answerKey": 0, "needsKey": false}, {"select": 1, "title": "52) v. Cava superior იქმნება", "hasDB": false, "statements": [], "desc": [], "answers": ["1) თავისა და კისრის ორგანოებიდან", "2) მარჯვენა და მარცხენა მხარ - თავის ვენების შეერთების შედეგად", "3) საზარდულის იოგის დონეზე", "4) uterina"], "answerKey": 1, "needsKey": false}, {"select": 1, "title": "53) v. portae შეიქმნება", "hasDB": false, "statements": [], "desc": [], "answers": ["1) posterior atrii sinistri", "2) მარჯვენა და მარცხენა მხარ - თავის ვენების შეერთების შედეგად", "3) a. cerebri lateralis", "4) ჯორჯლის ზემო, ჯორჯლის ქვემო და ელენთის ვენების შეერთების შედეგად"], "answerKey": 3, "needsKey": false}, {"select": 1, "title": "54) მარჯვენა წინაგულს აქვს", "hasDB": false, "statements": [], "desc": [], "answers": ["1) intercostales posteriores", "2) ostia venarum pulmonalium", "3) 6 კედელი", "4) cordis posteriores"], "answerKey": 2, "needsKey": false}, {"select": 1, "title": "55) მარჯვენა წინაგულის უკანა კედელში არ იხსნება", "hasDB": false, "statements": [], "desc": [], "answers": ["1) კუჭის მცირე სიმრუდეზე", "2) თეძოს გარეთა და შიგნითა ვენების შეერთების შედეგად", "3) sulcus obliqus", "4) ostia venarum pulmonalium"], "answerKey": 3, "needsKey": false}, {"select": 1, "title": "56) დიდი ტვინის არტერიული წრის (ვილიზიის) შექმნაში არ მონაწილეობს", "hasDB": false, "statements": [], "desc": [], "answers": ["1) a. cerebri lateralis", "2) a. communicans anterior", "3) subscapularis", "4) phrenicae superiores"], "answerKey": 0, "needsKey": false}, {"select": 1, "title": "57) ტვინის წინა მარჯვენა და მარცხენა არტერიებს ერთმანეთთან აკავშირებს", "hasDB": false, "statements": [], "desc": [], "answers": ["1) posterior atrii sinistri", "2) თავისა და კისრის ორგანოებიდან", "3) a. communicans anterior", "4) აორტის ბოლქვიდან"], "answerKey": 2, "needsKey": false}, {"select": 1, "title": "58) ლავიწქვეშა არტერიის ტოტი არ არის", "hasDB": false, "statements": [], "desc": [], "answers": ["1) გარეთა ირგვლივი შრე", "2) a. subscapularis", "3) circumflexa ilium superficialis", "4) cerebri anterior"], "answerKey": 1, "needsKey": false}];
+
+const state = {
+  shuffle: false,
+  locked: false,
+  order: [],
+  answers: {}
+};
+
+function _escapeHtml(s) {
+  return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;");
+}
+
+function initOrder(){
+  state.order = Array.from({length: QUESTIONS.length}, (_,i)=>i);
+  if(state.shuffle) state.order.sort(()=>Math.random()-0.5);
+}
+
+function loadState(){
+  try{
+    const saved = JSON.parse(localStorage.getItem("si_quiz_state_v6")||"null");
+    if(saved && saved.answers) {
+      state.shuffle=!!saved.shuffle;
+      state.locked=!!saved.locked;
+      state.answers=saved.answers||{};
+      state.order=Array.isArray(saved.order)? saved.order : [];
+    }
+  }catch(e){}
+  if(!state.order.length) initOrder();
+}
+
+function saveState(){
+  localStorage.setItem("si_quiz_state_v6", JSON.stringify({
+    shuffle: state.shuffle,
+    locked: state.locked,
+    order: state.order,
+    answers: state.answers
+  }));
+}
+
+function toggleShuffle(){
+  state.shuffle=!state.shuffle;
+  initOrder();
+  saveState();
+  render();
+}
+
+function resetQuiz(){
+  if(!confirm("გსურთ ტესტის განულება?")) return;
+  state.locked=false;
+  state.answers={};
+  initOrder();
+  document.getElementById("result").textContent="ჯერ არ გაქვს შედეგი.";
+  document.getElementById("review").classList.remove("show");
+  saveState();
+  render();
+}
+
+function onAnswer(qId, select){
+  if(state.locked) return;
+  const inputs = Array.from(document.querySelectorAll(`input[name="q_${qId}"]`));
+  if(select===1){
+    const checked = inputs.find(i=>i.checked);
+    state.answers[qId] = checked ? Number(checked.value) : null;
+  } else {
+    const checked = inputs.filter(i=>i.checked).map(i=>Number(i.value));
+    if(checked.length>select){
+      const last = checked[checked.length-1];
+      const el = inputs.find(i=>Number(i.value)===last);
+      if(el) el.checked=false;
+      checked.pop();
+      alert("დასაშვებია მაქსიმუმ "+select+" პასუხი.");
+    }
+    state.answers[qId] = checked;
+  }
+  saveState();
+  updateProgress();
+}
+
+function updateProgress(){
+  const total=QUESTIONS.length;
+  let answered=0;
+  for(let i=0;i<total;i++) {
+    const a = state.answers[String(i)];
+    if(a==null) continue;
+    if(Array.isArray(a) && a.length===0) continue;
+    answered++;
+  }
+  const pct = total? Math.round((answered/total)*100):0;
+  document.getElementById("progress").style.width = pct+"%";
+  document.getElementById("progressTxt").textContent = `შევსებული: ${answered}/${total} (${pct}%)`;
+}
+
+function _norm(ans){ if(ans==null) return []; if(Array.isArray(ans)) return ans.map(Number).sort((a,b)=>a-b); return [Number(ans)]; }
+function _keyArr(q){ const k=q.answerKey; if(k==null) return []; if(Array.isArray(k)) return k.map(Number).sort((a,b)=>a-b); return [Number(k)]; }
+function _eq(a,b){ if(a.length!==b.length) return false; for(let i=0;i<a.length;i++) if(a[i]!==b[i]) return false; return true; }
+function _gradeOne(q, userAns){ const k=_keyArr(q); const ua=_norm(userAns); return {ok:_eq(k,ua), k, ua}; }
+
+function _clearMarks(){
+  document.querySelectorAll(".opt").forEach(el=>el.classList.remove("correct","wrong","missed"));
+}
+
+function _applyMarks(){
+  _clearMarks();
+  for(let i=0;i<QUESTIONS.length;i++){
+    const qId=String(i);
+    const g=_gradeOne(QUESTIONS[i], state.answers[qId]);
+    const opts=Array.from(document.querySelectorAll(`label.opt[data-qid="${qId}"]`));
+    const uaSet=new Set(g.ua.map(String));
+    const kSet=new Set(g.k.map(String));
+    opts.forEach(lab=>{
+      const oid=lab.dataset.oid;
+      const chosen=uaSet.has(oid);
+      const correct=kSet.has(oid);
+      if(correct) lab.classList.add("correct");
+      if(chosen && !correct) lab.classList.add("wrong");
+      if(!chosen && correct) lab.classList.add("missed");
+      const inp=lab.querySelector("input"); if(inp) inp.disabled=true;
+    });
+  }
+}
+
+function _buildReview(){
+  const wrap=document.getElementById("review");
+  const list=document.getElementById("reviewList");
+  list.innerHTML="";
+  for(let i=0;i<QUESTIONS.length;i++) {
+    const q=QUESTIONS[i];
+    const qId=String(i);
+    const hasAns = state.answers[qId]!=null && !(Array.isArray(state.answers[qId]) && state.answers[qId].length===0);
+    const g=_gradeOne(q, state.answers[qId]);
+    const statusTxt = !hasAns ? "⚠️ უპასუხოდ" : (g.ok ? "✅ სწორია" : "❌ არასწორია");
+    const statusCls = !hasAns ? "" : (g.ok ? "ok" : "bad");
+    const ua=_norm(state.answers[qId]).map(x=>x+1);
+    const ka=_keyArr(q).map(x=>x+1);
+
+    const item=document.createElement("div");
+    item.className="reviewItem";
+    item.innerHTML = `
+      <div class="top">
+        <div>
+          <div class="status ${statusCls}">${statusTxt}</div>
+          <div class="small">კითხვა #${i+1}</div>
+        </div>
+        <button class="btn ghost small" type="button" onclick="document.getElementById('qcard_'+${qId}).scrollIntoView({behavior:'smooth', block:'start'})">გადასვლა</button>
+      </div>
+      <div class="txt"><b>${_escapeHtml(q.title || "კითხვა")}</b><br>
+      ${_escapeHtml("შენი პასუხი: " + (hasAns ? (ua.length? ua.join(', ') : "—") : "—"))}<br>
+      ${_escapeHtml("სწორი პასუხი: " + (ka.length? ka.join(', ') : "—"))}</div>`;
+    list.appendChild(item);
+  }
+  wrap.classList.add("show");
+}
+
+function _saveResult(name, score, max, pct){
+  const key="anatomy_leaderboard_v1";
+  let data=JSON.parse(localStorage.getItem(key) || "[]");
+  data.push({name, score, max, pct, date:new Date().toLocaleString()});
+  data.sort((a,b)=>b.pct-a.pct);
+  data=data.slice(0,10);
+  localStorage.setItem(key, JSON.stringify(data));
+}
+
+function loadLeaderboard(){
+  const ul=document.getElementById("leaderboard");
+  ul.innerHTML="";
+  const data=JSON.parse(localStorage.getItem("anatomy_leaderboard_v1") || "[]");
+  if(!data.length) {
+    ul.innerHTML = `<li><span class="small">ჯერ არავის ჩაუბარებია.</span></li>`;
+    return;
+  }
+  data.forEach((r,i)=>{
+    const li=document.createElement("li");
+    li.innerHTML = `<span>${i+1}. ${_escapeHtml(r.name)} — ${r.score}/${r.max} (${r.pct}%)</span><span class="small">${r.date}</span>`;
+    ul.appendChild(li);
+  });
+}
+
+function clearLeaderboard(){
+  if(!confirm("ლიდერბორდის გასუფთავება გსურთ?")) return;
+  localStorage.removeItem("anatomy_leaderboard_v1");
+  loadLeaderboard();
+}
+
+function finish(){
+  const name=(document.getElementById("username").value||"").trim();
+  if(!name){ alert("შეიყვანეთ სახელი და გვარი"); return; }
+
+  let correct=0, wrong=0, unanswered=0;
+  for(let i=0;i<QUESTIONS.length;i++) {
+    const qId=String(i);
+    const ans=state.answers[qId];
+    if(ans==null || (Array.isArray(ans) && ans.length===0)){ unanswered++; continue; }
+    const g=_gradeOne(QUESTIONS[i], ans);
+    if(g.ok) correct++; else wrong++;
+  }
+  const total=QUESTIONS.length;
+  const pct = total ? Math.round((correct/total)*100) : 0;
+  document.getElementById("result").textContent = `ქულა: ${correct} / ${total} (${pct}%) • არასწორი: ${wrong} • უპასუხოდ: ${unanswered}`;
+
+  state.locked=true;
+  saveState();
+  _applyMarks();
+  _buildReview();
+  _saveResult(name, correct, total, pct);
+  loadLeaderboard();
+  document.getElementById("review").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function render(){
+  document.getElementById("shufState").textContent = state.shuffle ? "ჩართ." : "გამორთ.";
+  document.getElementById("totalQ").textContent = QUESTIONS.length;
+
+  const root=document.getElementById("quiz");
+  root.innerHTML="";
+
+  state.order.forEach((origIndex, displayIndex)=>{
+    const q=QUESTIONS[origIndex];
+    const qId=String(origIndex);
+    const select=q.select || 1;
+
+    const card=document.createElement("div");
+    card.className="card q";
+    card.id="qcard_"+qId;
+
+    const head=document.createElement("div");
+    head.className="qhead";
+
+    const descHtml = (q.desc && q.desc.length)
+      ? `<div class="qdesc">${q.desc.map(_escapeHtml).join("<br>")}</div>`
+      : ``;
+
+    head.innerHTML=`
+      <div class="qnum">${displayIndex+1}</div>
+      <div style="flex:1">
+        <div class="qtitle">${_escapeHtml(q.title || "კითხვა")}</div>
+        ${descHtml}
+        <div class="qnote">${select===1 ? "მონიშნეთ 1 პასუხი" : ("მონიშნეთ " + select + " პასუხი")}</div>
+      </div>`;
+    card.appendChild(head);
+
+    if(q.warn){
+      const w=document.createElement("div");
+      w.className="warn";
+      w.textContent=q.warn;
+      card.appendChild(w);
+    }
+
+    if(q.hasDB){
+      const st=document.createElement("div");
+      st.className="sectionTitle";
+      st.textContent="დებულებები";
+      card.appendChild(st);
+
+      const box=document.createElement("div");
+      box.className="stmts";
+      const romans=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX"];
+
+      const stmts = Array.isArray(q.statements) ? q.statements : [];
+      if(!stmts.length){
+        const row=document.createElement("div");
+        row.className="srow";
+        row.innerHTML=`<div class="r">—</div><div class="t">დებულებები ვერ მოიძებნა (შეამოწმე, რომ [DB] სწორ ადგილას არის და დებულებები I. II. III... ცალკე ხაზებად ან ერთ ხაზში რომაულად არის ჩამოწერილი).</div>`;
+        box.appendChild(row);
+      } else {
+        stmts.forEach((t,i)=>{
+          const row=document.createElement("div");
+          row.className="srow";
+          row.innerHTML=`<div class="r">${romans[i]||String(i+1)}.</div><div class="t">${_escapeHtml(t)}</div>`;
+          box.appendChild(row);
+        });
+      }
+      card.appendChild(box);
+    }
+
+    const aTitle=document.createElement("div");
+    aTitle.className="sectionTitle";
+    aTitle.textContent="მოსანიშნი პასუხები";
+    card.appendChild(aTitle);
+
+    const answers=document.createElement("div");
+    answers.className="answers";
+    const inputType=select===1 ? "radio" : "checkbox";
+    const saved=state.answers[qId];
+
+    (q.answers||[]).forEach((opt, oi)=>{
+      const lab=document.createElement("label");
+      lab.className="opt";
+      lab.dataset.qid=qId;
+      lab.dataset.oid=String(oi);
+
+      const inp=document.createElement("input");
+      inp.type=inputType;
+      inp.name="q_"+qId;
+      inp.value=String(oi);
+      inp.disabled=state.locked;
+
+      if(select===1){
+        if(saved!=null && String(saved)===String(oi)) inp.checked=true;
+      } else {
+        if(Array.isArray(saved) && saved.map(String).includes(String(oi))) inp.checked=true;
+      }
+
+      inp.addEventListener("change", ()=>onAnswer(qId, select));
+
+      const pref=document.createElement("div");
+      pref.className="prefix";
+      pref.textContent=(oi+1)+")";
+
+      const sp=document.createElement("span");
+      sp.textContent=opt;
+
+      lab.appendChild(inp);
+      lab.appendChild(pref);
+      lab.appendChild(sp);
+      answers.appendChild(lab);
+    });
+
+    card.appendChild(answers);
+    root.appendChild(card);
+  });
+
+  updateProgress();
+  loadLeaderboard();
+  if(state.locked) _applyMarks();
+}
+
+loadState();
+render();
+</script>
+
+<button id="toTopBtn" aria-label="ზემოთ ასვლა" title="ზემოთ ასვლა">↑</button>
+</body>
+</html>
