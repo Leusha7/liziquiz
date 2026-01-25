@@ -1,476 +1,825 @@
 <!doctype html>
 <html lang="ka">
 <head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>საკანონმდებლო — ტესტი</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>სამედიცინო ფიზიკა და ბიოფიზიკა - ტესტი</title>
 <style>
-:root{
-  --bg:#f6f7fb; --card:#ffffff; --text:#0f172a; --muted:#475569; --line:#e5e7eb;
-  --accent:#2563eb; --ok:#16a34a; --bad:#dc2626; --warn:#d97706;
-  --r:18px;
+:root {
+  --bg: #5a3b9e;
+  --bg-deep: #4a2f86;
+  --panel: #ffffff;
+  --panel-soft: #f6f7fb;
+  --text: #2c2f3a;
+  --muted: #6a7185;
+  --accent: #b9b2e8;
+  --accent-2: #7b67e0;
+  --good: #3fb671;
+  --bad: #f36d6d;
+  --border: #e4e7f2;
+  --question-border: #ff6b6b;
+  --question-bg: #fff7f7;
+  --option-bg: #f7f8fc;
+  --statement-bg: #f4f0ff;
+  --statement-border: #d6ccff;
 }
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
-.wrap{max-width:920px;margin:0 auto;padding:16px}
-.top{background:linear-gradient(180deg,#ffffff,rgba(255,255,255,.72));border:1px solid var(--line);border-radius:22px;padding:14px;position:sticky;top:10px;z-index:5;backdrop-filter:blur(8px)}
-.h1{font-weight:950;letter-spacing:.2px;font-size:18px;margin:0;text-align:center}
-.sub{margin:6px 0 0 0;color:var(--muted);font-size:13px;line-height:1.35;text-align:center}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:12px}
-.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 10px;display:flex;gap:8px;align-items:center}
-.pill input{border:0;outline:0;font-size:14px;min-width:220px}
-.btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 12px;font-weight:800;cursor:pointer}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn.ghost{background:transparent}
-.btn:disabled{opacity:.6;cursor:not-allowed}
-.progressWrap{margin-top:12px;border:1px solid var(--line);border-radius:999px;background:#fff;overflow:hidden}
-.progress{height:10px;width:0;background:var(--accent)}
-.small{font-size:12px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 10px 30px rgba(15,23,42,.06)}
-.qhead{display:flex;gap:10px;align-items:flex-start}
-.qnum{width:34px;height:34px;border-radius:12px;background:rgba(37,99,235,.12);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:950}
-.qtitle{font-weight:900;line-height:1.28}
-.qdesc{margin-top:6px;color:var(--muted);font-size:13px;line-height:1.35}
-.qnote{margin-top:6px;color:var(--muted);font-size:12px}
-.sectionTitle{margin-top:12px;font-weight:900;font-size:13px}
-.stmts{margin-top:8px;border:1px dashed var(--line);border-radius:16px;padding:12px;background:rgba(15,23,42,.02);font-size:15px;line-height:1.45}
-.srow{display:flex;gap:10px;margin:8px 0;align-items:flex-start}
-.srow .r{min-width:40px;font-weight:950;color:var(--muted);font-size:14px}
-.srow .t{margin:0;flex:1;line-height:1.45;font-size:15px}
-.answers{display:flex;flex-direction:column;gap:10px;margin-top:10px}
-.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:16px;padding:10px;background:#fff;cursor:pointer}
-.opt:hover{border-color:#cbd5e1}
-.opt input{margin-top:3px}
-.prefix{min-width:28px;font-weight:900;color:var(--muted)}
-.opt.correct{border-color: rgba(22,163,74,.45); background: rgba(22,163,74,.06)}
-.opt.wrong{border-color: rgba(220,38,38,.45); background: rgba(220,38,38,.06)}
-.opt.missed{border-color: rgba(217,119,6,.55); background: rgba(217,119,6,.06)}
-.warn{margin-top:10px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:16px;padding:10px;font-size:13px}
-#result{font-weight:950;text-align:center}
-.lb{list-style:none;padding:0;margin:10px 0 0 0}
-.lb li{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px;border:1px solid var(--line);border-radius:14px;margin-top:8px;background:#fff}
-.review{margin-top:14px;display:none}
-.review.show{display:block}
-.reviewItem{padding:10px;border:1px solid var(--line);border-radius:14px;margin-top:10px;background:#fff}
-.reviewItem .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start}
-.reviewItem .status{font-weight:950}
-.reviewItem .status.ok{color:var(--ok)}
-.reviewItem .status.bad{color:var(--bad)}
-.reviewItem .txt{margin-top:8px;color:var(--muted);font-size:13px;line-height:1.35}
-@media (max-width:520px){
-  .pill input{min-width:160px}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Noto Sans Georgian", "Noto Serif Georgian", "DejaVu Sans", "Segoe UI", sans-serif;
+  color: var(--text);
+  background: linear-gradient(90deg, var(--bg-deep) 0%, var(--bg) 45%, #6f63d7 100%);
 }
-
-    /* Scroll-to-top button */
-    #toTopBtn{
-      position: fixed;
-      right: 16px;
-      bottom: 16px;
-      z-index: 9999;
-      width: 44px;
-      height: 44px;
-      border: 0;
-      border-radius: 999px;
-      background: rgba(17,24,39,.92);
-      color: #fff;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 10px 25px rgba(0,0,0,.18);
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
-    #toTopBtn:hover{ transform: translateY(-1px); }
-    #toTopBtn:active{ transform: translateY(0px); }
-    
+.page {
+  min-height: 100vh;
+  padding: 28px clamp(16px, 4vw, 40px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+.panel {
+  width: min(1100px, 100%);
+  background: var(--panel);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 28px 70px rgba(33, 24, 86, 0.35);
+  overflow: hidden;
+}
+.hero {
+  padding: 28px clamp(18px, 4vw, 36px) 14px;
+  text-align: center;
+}
+.title {
+  font-family: "Noto Serif Georgian", "Noto Sans Georgian", "DejaVu Sans", "Segoe UI", sans-serif;
+  font-size: clamp(26px, 3.2vw, 36px);
+  font-weight: 700;
+  margin: 0 0 6px 0;
+  color: var(--accent-2);
+}
+.subtitle {
+  margin: 0 0 10px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.divider {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #c9c2f0, transparent);
+  margin: 6px clamp(18px, 4vw, 36px) 0;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 18px clamp(18px, 4vw, 36px);
+  background: var(--panel-soft);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.stat-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 10px;
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(50, 74, 180, 0.08);
+}
+.stat-value {
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 700;
+  color: var(--accent);
+}
+.stat-label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  justify-content: center;
+  align-items: center;
+  padding: 18px clamp(18px, 4vw, 36px) 14px;
+  border-top: 1px solid var(--border);
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.controls button {
+  border: 1px solid var(--border);
+  background: #f2f2fb;
+  color: #4b4f62;
+  padding: 10px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 8px 16px rgba(58, 41, 140, 0.15);
+}
+.controls button.primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: transparent;
+}
+.stats {
+  color: var(--muted);
+  font-size: 13px;
+}
+main {
+  padding: 18px clamp(18px, 4vw, 36px) 40px;
+}
+.question {
+  background: var(--question-bg);
+  border: 1px solid var(--question-border);
+  border-radius: 16px;
+  padding: 16px 18px 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 10px 20px rgba(90, 60, 150, 0.12);
+}
+.q-head {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+.q-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: var(--question-border);
+  color: #fff;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.q-note {
+  color: var(--muted);
+  font-size: 13px;
+}
+.q-text {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 10px 0;
+}
+.prompt-line,
+.statement-line {
+  white-space: pre-wrap;
+}
+.statement-box {
+  border: 1px solid var(--statement-border);
+  background: var(--statement-bg);
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: grid;
+  gap: 4px;
+}
+.options {
+  display: grid;
+  gap: 8px;
+}
+.option {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  cursor: pointer;
+  background: var(--option-bg);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.option span {
+  line-height: 1.4;
+}
+.option input {
+  accent-color: var(--accent);
+  margin-top: 2px;
+}
+.option:hover {
+  border-color: #c5bff2;
+  background: #f1effb;
+}
+.option.selected {
+  border-color: #c5bff2;
+  background: #f1effb;
+  box-shadow: inset 0 0 0 1px rgba(124, 103, 224, 0.35);
+}
+.option.correct {
+  border-color: var(--good);
+  background: #e6f7ed;
+}
+.option.incorrect {
+  border-color: var(--bad);
+  background: #fde3e3;
+}
+.result-panel {
+  margin: 10px clamp(18px, 4vw, 36px) 30px;
+  background: #45b56c;
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 22px 18px 18px;
+  text-align: center;
+  box-shadow: 0 14px 28px rgba(20, 90, 50, 0.25);
+  display: none;
+}
+.result-panel.visible {
+  display: block;
+}
+.result-title {
+  font-size: clamp(18px, 2.4vw, 24px);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.result-subtitle {
+  font-size: 14px;
+  opacity: 0.9;
+  margin-bottom: 10px;
+}
+.result-score {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+.result-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  padding: 14px 10px;
+}
+.result-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  font-size: 14px;
+}
+.result-value {
+  font-size: 20px;
+  font-weight: 700;
+}
+.result-label {
+  font-size: 12px;
+  opacity: 0.9;
+}
+.result-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  display: inline-block;
+}
+.result-dot.good { background: #b9f6d0; }
+.result-dot.bad { background: #ffb6b6; }
+.result-dot.neutral { background: #d7d7e5; }
+.badge {
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  margin-left: 8px;
+}
+.badge.good { background: #c6f6d5; color: #22543d; }
+.badge.bad { background: #fed7d7; color: #742a2a; }
+.badge.unknown { background: #edf2f7; color: #4a5568; }
+@media (max-width: 720px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .result-stats { grid-template-columns: 1fr; }
+  .controls-row { padding-bottom: 12px; }
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="top">
-    <div class="h1">საკანონმდებლო — ტესტი</div>
-    <p class="sub">ვორდში მონიშვნა: <b>[DB]</b> — აქვს დებულებები, <b>*</b> — სწორი პასუხი. „დასრულება“ დაითვლის სწორ/არასწორს და გაჩვენებს სად შეგეშალა.</p>
-
-    <div class="row">
-      <div class="pill">
-        <span class="small">სახელი:</span>
-        <input id="username" placeholder="მაგ: ლევანი არჩუაძე"/>
+<div class="page">
+  <section class="panel">
+    <header class="hero">
+      <h1 class="title">სამედიცინო ფიზიკა და ბიოფიზიკა</h1>
+      <p class="subtitle">ძირითადი ცნებები და კანონები — II ნაწილი</p>
+    </header>
+    <div class="divider"></div>
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value" id="statTotal">0</div>
+        <div class="stat-label">სულ კითხვები</div>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn ghost" onclick="toggleShuffle()">შერევა: <span id="shufState">გამორთ.</span></button>
-        <button class="btn ghost" onclick="resetQuiz()">განულება</button>
-        <button class="btn primary" onclick="finish()">დასრულება</button>
+      <div class="stat-card">
+        <div class="stat-value" id="statAnswered">0</div>
+        <div class="stat-label">პასუხგაცემული</div>
       </div>
+      <div class="stat-card">
+        <div class="stat-value" id="statRemaining">0</div>
+        <div class="stat-label">დანარჩენი</div>
+      </div>
+    </section>
+    <div class="controls-row">
+      <div class="controls">
+        <button class="primary" id="checkBtn">შემოწმება</button>
+        <button id="resetBtn">გადაყენება</button>
+      </div>
+      <div class="stats" id="stats"></div>
     </div>
-
-    <div class="progressWrap" aria-label="progress">
-      <div id="progress" class="progress"></div>
-    </div>
-    <div class="row" style="margin-top:8px">
-      <div class="small" id="progressTxt"></div>
-      <div class="small">სულ კითხვა: <b id="totalQ"></b></div>
-    </div>
-  </div>
-
-  <div class="grid" id="quiz"></div>
-
-  <div class="card" style="margin-top:14px">
-    <div id="result">ჯერ არ გაქვს შედეგი.</div>
-    <div class="small" style="text-align:center;margin-top:6px">დასრულების შემდეგ მონიშნავს სწორ/არასწორ პასუხებს და ქვემოთ გაჩვენებს ანალიზს.</div>
-  </div>
-
-  <div id="review" class="card review">
-    <div style="text-align:center;font-weight:950;margin-bottom:8px">შედეგის ანალიზი</div>
-    <div id="reviewList"></div>
-  </div>
-
-  <div class="card" style="margin-top:14px">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-      <div style="font-weight:950">ლიდერბორდი (TOP 10)</div>
-      <button class="btn ghost" onclick="clearLeaderboard()">გასუფთავება</button>
-    </div>
-    <ul id="leaderboard" class="lb"></ul>
-  </div>
-
-  <div class="small" style="text-align:center;margin:14px 0;color:var(--muted)">
-    მუშაობს ოფლაინ რეჟიმშიც (LocalStorage). 
-  </div>
+    <main id="quiz"></main>
+    <section class="result-panel" id="resultPanel" aria-live="polite">
+      <div class="result-title">ტესტის შედეგი</div>
+      <div class="result-subtitle" id="resultSummary">შენ სწორად უპასუხე 0-დან 0 კითხვაზე</div>
+      <div class="result-score" id="resultPercent">0%</div>
+      <div class="result-stats">
+        <div class="result-item">
+          <span class="result-dot good"></span>
+          <div class="result-value" id="resultCorrect">0</div>
+          <div class="result-label">სწორი პასუხები</div>
+        </div>
+        <div class="result-item">
+          <span class="result-dot bad"></span>
+          <div class="result-value" id="resultWrong">0</div>
+          <div class="result-label">არასწორი პასუხები</div>
+        </div>
+        <div class="result-item">
+          <span class="result-dot neutral"></span>
+          <div class="result-value" id="resultUnanswered">0</div>
+          <div class="result-label">დაუმთავრებელი</div>
+        </div>
+      </div>
+    </section>
+  </section>
 </div>
-
 <script>
-const QUESTIONS = [{"select": 1, "title": "1) truncus intestinalis აგროვებს ლიმფას", "hasDB": false, "statements": [], "desc": [], "answers": ["1) gastroepiploica dextra", "2) ქვედა კიდურებიდან, მენჯის ორგანოებიდან და კედლიდან, მუცლის ღრუს კედლებიდან", "3) ჯორჯლის ზემო, ჯორჯლის ქვემო და ელენთის ვენების შეერთების შედეგად", "4) cerebri anterior"], "answerKey": 1, "needsKey": false}, {"select": 1, "title": "2) truncus bronchomediastinalis აგროვებს ლიმფას", "hasDB": false, "statements": [], "desc": [], "answers": ["1) გულმკერდის ღრუს ორგანოებიდან და კედლიდან", "2) ქვედა კიდურებიდან, მენჯის ორგანოებიდან და კედლიდან, მუცლის ღრუს კედლებიდან", "3) მარჯვენა და მარცხენა მხარ - თავის ვენების შეერთების შედეგად", "4) intercostales posteriores"], "answerKey": 0, "needsKey": false}, {"select": 1, "title": "3) truncus subclavius აგროვებს ლიმფას", "hasDB": false, "statements": [], "desc": [], "answers": ["1) sulcus obliqus", "2) თეძოს გარეთა და შიგნითა ვენების შეერთების შედეგად", "3) გულმკერდის ღრუს ორგანოებიდან და კედლიდან", "4) ზედა კიდურებიდან"], "answerKey": 3, "needsKey": false}, {"select": 1, "title": "4) truncus jugularis აგროვებს ლიმფას", "hasDB": false, "statements": [], "desc": [], "answers": ["1) sulcus obliqus", "2) მუცლის წინა კედელზე", "3) თავისა და კისრის ორგანოებიდან", "4) დიდი წვივის წინა და უკანა არტერიებად"], "answerKey": 2, "needsKey": false}, {"select": 1, "title": "5) ჩამოთვლილი ლიმფური ღეროები ჩვეულებრივ ყველა წყვილია, გარდა ერთისა, რომელიც შეიძლება იყოს 1 ან 2", "hasDB": false, "statements": [], "desc": [], "answers": ["1) მარჯვენა ზედა კიდურიდან", "2) ostia venarum pulmonalium", "3) truncus lumbalis", "4) საზარდულის იოგის დონეზე"], "answerKey": 2, "needsKey": false}, {"select": 1, "title": "6) გულმკერდის სადინარი აგროვებს ლიმფას ყველა მიდამოდან, გარდა ერთისა", "hasDB": false, "statements": [], "desc": [], "answers": ["1) obliqua ventriculi sinistri", "2) ramus palmaris superficialis", "3) აორტის ბოლქვიდან", "4) მარჯვენა ზედა კიდურიდან"], "answerKey": 3, "needsKey": false}, {"select": 1, "title": "7) გულის პარკუჭის კუნთოვან გარსს აქვს", "hasDB": false, "statements": [], "desc": [], "answers": ["1) obliqua ventriculi sinistri", "2) წინა შუასაყარის ქვედა მიდამოში", "3) დიდი წვივის წინა და უკანა არტერიებად", "4) 3 შრე"], "answerKey": 3, "needsKey": false}, {"select": 1, "title": "8) წინაგულების კუნთოვანი გარსი იქმნება კუნთოვანი ბოჭკოების", "hasDB": false, "statements": [], "desc": [], "answers": ["1) 2 შრით", "2) მომზიდველი არხის ქვედა ხვრელის დონეზე", "3) მარჯვენა და მარცხენა მხარ - თავის ვენების შეერთების შედეგად", "4) posterior atrii sinistri"], "answerKey": 0, "needsKey": false}, {"select": 1, "title": "10) გულის პარკუჭის კუნთოვანი გარსის შრეებია ყველა, გარდა ერთისა", "hasDB": false, "statements": [], "desc": [], "answers": ["1) მუცლის წინა კედელზე", "2) გარეთა ირგვლივი შრე", "3) sulcus obliqus", "4) gastroepiploica dextra"], "answerKey": 1, "needsKey": false}, {"select": 1, "title": "12) გულის ვენებს არ ეკუთვნის", "hasDB": false, "statements": [], "desc": [], "answers": ["1) posterior atrii sinistri", "2) ostia venarum pulmonalium", "3) 6 კედელი", "4) cordis posteriors"], "answerKey": 3, "needsKey": false}, {"select": 1, "title": "13) გვირგვინოვანი არტერიები გამოდიან", "hasDB": false, "statements": [], "desc": [], "answers": ["1) აორტის ბოლქვიდან", "2) 3 შრე", "3) a. subscapularis", "4) ქვედა კიდურებიდან, მენჯის ორგანოებიდან და კედლიდან, მუცლის ღრუს კედლებიდან"], "answerKey": 0, "needsKey": false}, {"select": 1, "title": "14) აორტის რკალის ტოტი არ არის", "hasDB": false, "statements": [], "desc": [], "answers": ["1) thyroidea superior", "2) დიდი წვივის წინა არტერიას", "3) გარეთა ირგვლივი შრე", "4) a. cerebri lateralis"], "answerKey": 0, "needsKey": false}, {"select": 1, "title": "15) გული მდებარეობს", "hasDB": false, "statements": [], "desc": [], "answers": ["1) წინა შუასაყარის ქვედა მიდამოში", "2) phrenicae superiores", "3) დიდი წვივის უკანა არტერიის", "4) აორტის ბოლქვიდან"], "answerKey": 0, "needsKey": false}, {"select": 1, "title": "16) sinus coronarius - ს უერთდება ყველა ვენა, გარდა ერთისა", "hasDB": false, "statements": [], "desc": [], "answers": ["1) მუცლის წინა კედელზე", "2) გულმკერდის ღრუს ორგანოებიდან და კედლიდან", "3) circumflexa ilium profunda", "4) obliqua ventriculi sinistri"], "answerKey": 3, "needsKey": false}, {"select": 1, "title": "17) sinus coronarius - ს არ უერთდება", "hasDB": false, "statements": [], "desc": [], "answers": ["1) ქვედა კიდურებიდან, მენჯის ორგანოებიდან და კედლიდან, მუცლის ღრუს კედლებიდან", "2) posterior atrii sinistri", "3) intercostales posteriores", "4) შიგნითა საუღლე და ლავიწქვეშა ვენების შეერთების შედეგად"], "answerKey": 1, "needsKey": false}, {"select": 1, "title": "18) გულის ვენებს არ ეკუთვნის", "hasDB": false, "statements": [], "desc": [], "answers": ["1) communicans anterior", "2) 6 კედელი", "3) cordis posteriors", "4) მომზიდველი არხის ქვედა ხვრელის დონეზე"], "answerKey": 2, "needsKey": false}, {"select": 1, "title": "19) გულზე აღინიშნება შემდეგი ღარები, გარდა ერთისა", "hasDB": false, "statements": [], "desc": [], "answers": ["1) obliqua ventriculi sinistri", "2) sulcus obliqus", "3) cerebri anterior", "4) a. cerebri lateralis"], "answerKey": 1, "needsKey": false}, {"select": 1, "title": "20) გულის კვებაში არ მონაწილეობს", "hasDB": false, "statements": [], "desc": [], "answers": ["1) ramus palmaris superficialis", "2) კუჭის მცირე სიმრუდეზე", "3) ramus interatrialis", "4) თავისა და კისრის ორგანოებიდან"], "answerKey": 2, "needsKey": false}, {"select": 1, "title": "21) sinus coronarius - ს უერთდება ყველა ვენა, გარდა ერთისა", "hasDB": false, "statements": [], "desc": [], "answers": ["1) circumflexa ilium profunda", "2) a. subscapularis", "3) obliqua ventriculi sinistri", "4) ხერხემლის მარჯვენა და მარცხენა არტერიების გაერთიანებით"], "answerKey": 2, "needsKey": false}, {"select": 1, "title": "22) sinus coronarius - ს არ უერთდება", "hasDB": false, "statements": [], "desc": [], "answers": ["1) communicans anterior", "2) გარეთა ირგვლივი შრე", "3) მარჯვენა და მარცხენა თეძოს საერთო ვენების შეერთების შედეგად", "4) posterior atrii sinistri"], "answerKey": 3, "needsKey": false}, {"select": 1, "title": "23) გულის ვენებს არ ეკუთვნის", "hasDB": false, "statements": [], "desc": [], "answers": ["1) cordis posteriores", "2) საზარდულის იოგის დონეზე", "3) თეძოს გარეთა და შიგნითა ვენების შეერთების შედეგად", "4) თეძოს გარეთა არტერიას"], "answerKey": 0, "needsKey": false}, {"select": 1, "title": "24) ტვინის წინა მარჯვენა და მარცხენა არტერიებს ერთმანეთთან აკავშირებს", "hasDB": false, "statements": [], "desc": [], "answers": ["1) communicans anterior", "2) a. communicans anterior", "3) intercostales posteriores", "4) დიდი წვივის უკანა არტერიის"], "answerKey": 0, "needsKey": false}, {"select": 1, "title": "25) ლავიწქვეშა არტერიის ტოტი არ არის", "hasDB": false, "statements": [], "desc": [], "answers": ["1) subscapularis", "2) დიდი წვივის წინა და უკანა არტერიებად", "3) intercostales posteriores", "4) phrenicae superiores"], "answerKey": 0, "needsKey": false}, {"select": 1, "title": "26) a.basilaris იქმნება", "hasDB": false, "statements": [], "desc": [], "answers": ["1) circumflexa ilium profunda", "2) truncus lumbalis", "3) ხერხემლის მარჯვენა და მარცხენა არტერიების გაერთიანებით", "4) obliqua ventriculi sinistri"], "answerKey": 2, "needsKey": false}, {"select": 1, "title": "27) ხერხემლის არტერიის ტოტი არ არის", "hasDB": false, "statements": [], "desc": [], "answers": ["1) cerebri anterior", "2) მუცლის წინა კედელზე", "3) წინა შუასაყარის ქვედა მიდამოში", "4) მარჯვენა ზედა კიდურიდან"], "answerKey": 0, "needsKey": false}, {"select": 1, "title": "28) სხივის არტერიის რომელი ტოტი უერთდება ნების ზედაპირულ არტერიულ რკალს?", "hasDB": false, "statements": [], "desc": [], "answers": ["1) a. subscapularis", "2) გულმკერდის ღრუს ორგანოებიდან და კედლიდან", "3) a. gastrica sinistra", "4) ramus palmaris superficialis"], "answerKey": 3, "needsKey": false}, {"select": 1, "title": "29) გულმკერდის აორტის პარიესული ტოტია", "hasDB": false, "statements": [], "desc": [], "answers": ["1) თავისა და კისრის ორგანოებიდან", "2) intercostales posteriores", "3) phrenicae superiores", "4) ostia venarum pulmonalium"], "answerKey": 1, "needsKey": false}, {"select": 1, "title": "30) გულმკერდის აორტის პარიესული ტოტია", "hasDB": false, "statements": [], "desc": [], "answers": ["1) ხერხემლის მარჯვენა და მარცხენა არტერიების გაერთიანებით", "2) v. axillaris", "3) მუცლის წინა კედელზე", "4) phrenicae superiores"], "answerKey": 3, "needsKey": false}, {"select": 1, "title": "31) გულმკერდის აორტის ვისცერული ტოტი არ არის", "hasDB": false, "statements": [], "desc": [], "answers": ["1) intercostales posteriores", "2) გარეთა ირგვლივი შრე", "3) ქვედა კიდურებიდან, მენჯის ორგანოებიდან და კედლიდან, მუცლის ღრუს კედლებიდან", "4) წინა შუასაყარის ქვედა მიდამოში"], "answerKey": 0, "needsKey": false}, {"select": 1, "title": "32) მუცლის აორტის პარიესული ტოტი არ არის:aa.", "hasDB": false, "statements": [], "desc": [], "answers": ["1) obliqua ventriculi sinistri", "2) 6 კედელი", "3) phrenicae superiores", "4) cordis posteriors"], "answerKey": 2, "needsKey": false}, {"select": 1, "title": "33) სად უკავშირდებიან ანასტომოზით ერთმანეთს ა.gastrica sinistra et a. gastrica dextra", "hasDB": false, "statements": [], "desc": [], "answers": ["1) კუჭის მცირე სიმრუდეზე", "2) 2 შრით", "3) ramus interatrialis", "4) დიდი წვივის წინა და უკანა არტერიებად"], "answerKey": 0, "needsKey": false}, {"select": 1, "title": "34) რომელ არტერიასთან ამყარებს კუჭის დიდ სიმრუდეზე ანასტომოზს gastroepiploica sinistra", "hasDB": false, "statements": [], "desc": [], "answers": ["1) ქვედა კიდურებიდან, მენჯის ორგანოებიდან და კედლიდან, მუცლის ღრუს კედლებიდან", "2) gastroepiploica dextra", "3) შიგნითა საუღლე და ლავიწქვეშა ვენების შეერთების შედეგად", "4) თავისა და კისრის ორგანოებიდან"], "answerKey": 1, "needsKey": false}, {"select": 1, "title": "35) რომელ არტერიასთან ამყარებს კუჭის მცირე სიმრუდეზე ანასტომოზს a. gastrica dextra", "hasDB": false, "statements": [], "desc": [], "answers": ["1) phrenicae superiores", "2) a. gastrica sinistra", "3) gastroepiploica dextra", "4) დიდი წვივის წინა არტერიას"], "answerKey": 1, "needsKey": false}, {"select": 1, "title": "36) თეძოს შიგნითა არტერიის ტოტია", "hasDB": false, "statements": [], "desc": [], "answers": ["1) uterina", "2) obliqua ventriculi sinistri", "3) ramus palmaris superficialis", "4) a. subscapularis"], "answerKey": 0, "needsKey": false}, {"select": 1, "title": "37) თეძოს შიგნითა არტერიის პარიესული ტოტია", "hasDB": false, "statements": [], "desc": [], "answers": ["1) ხერხემლის მარჯვენა და მარცხენა არტერიების გაერთიანებით", "2) circumflexa ilium superficialis", "3) v. axillaris", "4) uterina"], "answerKey": 1, "needsKey": false}, {"select": 1, "title": "38) )თეძოს შიგნითა არტერიის ვისცერულლი ტოტია", "hasDB": false, "statements": [], "desc": [], "answers": ["1) pudenda interna", "2) cordis posteriors", "3) phrenicae superiores", "4) 3 შრე"], "answerKey": 0, "needsKey": false}, {"select": 1, "title": "39) )a.circumflexa ilium profunda გამოეყოფა", "hasDB": false, "statements": [], "desc": [], "answers": ["1) თეძოს გარეთა არტერიას", "2) ზედა კიდურებიდან", "3) აორტის ბოლქვიდან", "4) მარჯვენა და მარცხენა თეძოს საერთო ვენების შეერთების შედეგად"], "answerKey": 0, "needsKey": false}, {"select": 1, "title": "40) სად უკავშირდებიან ერთმანეთს ანასტომოზით a. epigastrica inferior და a. epigastrica superior?", "hasDB": false, "statements": [], "desc": [], "answers": ["1) წინა შუასაყარის ქვედა მიდამოში", "2) ქვედა კიდურებიდან, მენჯის ორგანოებიდან და კედლიდან, მუცლის ღრუს კედლებიდან", "3) დიდი წვივის უკანა არტერიის", "4) მუცლის წინა კედელზე"], "answerKey": 3, "needsKey": false}, {"select": 1, "title": "41) სად გადის საზღვარი თეძოს გარეთა და ბარძაყის არტერიებს შორის", "hasDB": false, "statements": [], "desc": [], "answers": ["1) ramus interatrialis", "2) communicans anterior", "3) საზარდულის იოგის დონეზე", "4) phrenicae superiores"], "answerKey": 2, "needsKey": false}, {"select": 1, "title": "42) ბარძაყის ღრმა არტერიის ტოტი არ არის", "hasDB": false, "statements": [], "desc": [], "answers": ["1) phrenicae superiores", "2) დიდი წვივის უკანა არტერიის", "3) ზედა კიდურებიდან", "4) circumflexa ilium profunda"], "answerKey": 3, "needsKey": false}, {"select": 1, "title": "43) სად გადის საზღვარი ბარძაყის არტერიასა და მუხლქვეშა არტერიას შორის", "hasDB": false, "statements": [], "desc": [], "answers": ["1) მუცლის წინა კედელზე", "2) circumflexa ilium profunda", "3) posterior atrii sinistri", "4) მომზიდველი არხის ქვედა ხვრელის დონეზე"], "answerKey": 3, "needsKey": false}, {"select": 1, "title": "44) მუხლქვეშა არტერია იყოფა", "hasDB": false, "statements": [], "desc": [], "answers": ["1) thyroidea superior", "2) დიდი წვივის წინა და უკანა არტერიებად", "3) ქვედა კიდურებიდან, მენჯის ორგანოებიდან და კედლიდან, მუცლის ღრუს კედლებიდან", "4) ramus palmaris superficialis"], "answerKey": 1, "needsKey": false}, {"select": 1, "title": "45) a.dorsalis pedis ა.დორსალის გამოეყოფა", "hasDB": false, "statements": [], "desc": [], "answers": ["1) obliqua ventriculi sinistri", "2) a. cerebri lateralis", "3) ostia venarum pulmonalium", "4) დიდი წვივის წინა არტერიას"], "answerKey": 3, "needsKey": false}, {"select": 1, "title": "46) ტერფძირის მედიალური და ლატერალური არტერიები არის საბოლოო ტოტი", "hasDB": false, "statements": [], "desc": [], "answers": ["1) communicans anterior", "2) 3 შრე", "3) cerebri anterior", "4) დიდი წვივის უკანა არტერიის"], "answerKey": 3, "needsKey": false}, {"select": 1, "title": "47) ქვემო ღრუ ვენა - v.cava inferior იქმნება", "hasDB": false, "statements": [], "desc": [], "answers": ["1) მარჯვენა და მარცხენა თეძოს საერთო ვენების შეერთების შედეგად", "2) ostia venarum pulmonalium", "3) communicans anterior", "4) ჯორჯლის ზემო, ჯორჯლის ქვემო და ელენთის ვენების შეერთების შედეგად"], "answerKey": 0, "needsKey": false}, {"select": 1, "title": "48) თეძოს საერთო ვენა - v. Iliaca interna იქმნება", "hasDB": false, "statements": [], "desc": [], "answers": ["1) thyroidea superior", "2) ramus interatrialis", "3) შიგნითა საუღლე და ლავიწქვეშა ვენების შეერთების შედეგად", "4) თეძოს გარეთა და შიგნითა ვენების შეერთების შედეგად"], "answerKey": 3, "needsKey": false}, {"select": 1, "title": "49) უშუალოდ ქვემო ღრუ ვენას უერთდება ყველა ვენა, გარდა ერთისა", "hasDB": false, "statements": [], "desc": [], "answers": ["1) uterina", "2) a. communicans anterior", "3) აორტის ბოლქვიდან", "4) vv. uterinae"], "answerKey": 3, "needsKey": false}, {"select": 1, "title": "50) კანქვეშა ვენა არ არის", "hasDB": false, "statements": [], "desc": [], "answers": ["1) truncus lumbalis", "2) v. axillaris", "3) ქვედა კიდურებიდან, მენჯის ორგანოებიდან და კედლიდან, მუცლის ღრუს კედლებიდან", "4) subscapularis"], "answerKey": 1, "needsKey": false}, {"select": 1, "title": "51) V.brachiocephalica იქმნება", "hasDB": false, "statements": [], "desc": [], "answers": ["1) შიგნითა საუღლე და ლავიწქვეშა ვენების შეერთების შედეგად", "2) კუჭის მცირე სიმრუდეზე", "3) დიდი წვივის უკანა არტერიის", "4) vv. uterinae"], "answerKey": 0, "needsKey": false}, {"select": 1, "title": "52) v. Cava superior იქმნება", "hasDB": false, "statements": [], "desc": [], "answers": ["1) თავისა და კისრის ორგანოებიდან", "2) მარჯვენა და მარცხენა მხარ - თავის ვენების შეერთების შედეგად", "3) საზარდულის იოგის დონეზე", "4) uterina"], "answerKey": 1, "needsKey": false}, {"select": 1, "title": "53) v. portae შეიქმნება", "hasDB": false, "statements": [], "desc": [], "answers": ["1) posterior atrii sinistri", "2) მარჯვენა და მარცხენა მხარ - თავის ვენების შეერთების შედეგად", "3) a. cerebri lateralis", "4) ჯორჯლის ზემო, ჯორჯლის ქვემო და ელენთის ვენების შეერთების შედეგად"], "answerKey": 3, "needsKey": false}, {"select": 1, "title": "54) მარჯვენა წინაგულს აქვს", "hasDB": false, "statements": [], "desc": [], "answers": ["1) intercostales posteriores", "2) ostia venarum pulmonalium", "3) 6 კედელი", "4) cordis posteriores"], "answerKey": 2, "needsKey": false}, {"select": 1, "title": "55) მარჯვენა წინაგულის უკანა კედელში არ იხსნება", "hasDB": false, "statements": [], "desc": [], "answers": ["1) კუჭის მცირე სიმრუდეზე", "2) თეძოს გარეთა და შიგნითა ვენების შეერთების შედეგად", "3) sulcus obliqus", "4) ostia venarum pulmonalium"], "answerKey": 3, "needsKey": false}, {"select": 1, "title": "56) დიდი ტვინის არტერიული წრის (ვილიზიის) შექმნაში არ მონაწილეობს", "hasDB": false, "statements": [], "desc": [], "answers": ["1) a. cerebri lateralis", "2) a. communicans anterior", "3) subscapularis", "4) phrenicae superiores"], "answerKey": 0, "needsKey": false}, {"select": 1, "title": "57) ტვინის წინა მარჯვენა და მარცხენა არტერიებს ერთმანეთთან აკავშირებს", "hasDB": false, "statements": [], "desc": [], "answers": ["1) posterior atrii sinistri", "2) თავისა და კისრის ორგანოებიდან", "3) a. communicans anterior", "4) აორტის ბოლქვიდან"], "answerKey": 2, "needsKey": false}, {"select": 1, "title": "58) ლავიწქვეშა არტერიის ტოტი არ არის", "hasDB": false, "statements": [], "desc": [], "answers": ["1) გარეთა ირგვლივი შრე", "2) a. subscapularis", "3) circumflexa ilium superficialis", "4) cerebri anterior"], "answerKey": 1, "needsKey": false}];
+const QUESTIONS = [{"page": 1, "prompt": "პერიოდულობა ____ ელექტრული მუხტის თვისებას.", "options": ["იძულებითი", "არ წამოადგენს", "უკუპროპორციულია", "ატომის შიგნით მიმდინარე პროცესები"], "correct": [1], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 2, "prompt": "ელექტრული ველის დაძაბულობის ერთეულია ____.", "options": ["1 ნ/კლ", "70 %-ს", "1300 მლ", "0.3-0.5 მ/წმ"], "correct": [0], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 3, "prompt": "ომის კანონის თანახმად (პირველი გვარის გამტარებისათვის) გამტარის წინაღობა ძაბვის ____.", "options": ["პირდაპირპროპორციულია", "წყაროს სიხშირეზე ნაკლები", "არ არის", "იქ, სადაც სიჩქარე ნაკლებია და პირიქით"], "correct": [0], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 4, "prompt": "ჯოულ-ლენცის კანონის თანახმად დენის მიერ გამტარში გამოყოფილი სითბოს რაოდენობა (Q) პირდაპირპროპორციულია ____.", "options": ["პოტენციალების სხვაობა ამ წერტილსა და ნულოვანი პოტენციალის მქონე წერტილს შორის (ყურის ბიბილო ან ცხვირის წვერი)", "სტოქსის ფორმულით", "დენის ძალის კვადრატის, წინაღობისა და დენის დინების დროისა", "უკუპროპორციულია"], "correct": [2], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 5, "prompt": "დენის შემცირებას ბიოლოგიურ ობიექტებში უცვლელი გარეშე ძაბვის დროს განსაზღვრავს ____.", "options": ["გულის ელექტრულ აქტივობას", "პოლარიზაციის ელექტრომამოძრავებელი ძალა (ემძ)", "კუნთების აქტივობას", "ჰაერის მოცულობის დროზე დამოკიდებულების და ჰაერის სიჩქარის ჰაერის მოცულობაზე დამოკიდებულების გრაფიკებს"], "correct": [1], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 6, "prompt": "ცოცხალ ქსოვილებს ახასიათებს ____.", "options": ["აქტიური (ომური) და რეაქტიული (ტევადური) წინაღობა", "ინფრაბგერა", "განივი, თუ გარემოს ნაწილაკების რხევა ტალღის გავრცელების მართობულია", "ულტრაბგერა"], "correct": [0], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 7, "prompt": "პოლარიზაციის შემდეგი სახეები არის ____.", "options": ["არ არის", "არ წამოადგენს", "პროპორციულია", "ცნობილი: ზედაპირული, მაკროსტრუქტურული, ელექტროლიტური, იონური, ელექტრონული"], "correct": [3], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 8, "prompt": "მინიმალური რელაქსაციის დრო აქვს ____.", "options": ["ბოჭკოვან ოპტიკას", "არ არის", "ელექტრონულ პოლარიზაციას", "არ იყენებენ"], "correct": [2], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 9, "prompt": "მაქსიმალური რელაქსაციის დრო აქვს ____.", "options": ["არის", "პოლარიზაციის ელექტრომამოძრავებელი ძალა (ემძ)", "უკუპროპორციულია", "ზედაპირულ პოლარიზაციას"], "correct": [3], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 10, "prompt": "ბიოლოგიურ ობიექტებში ცვლადი დენის სიხშირის გაზრდის შედეგად იმპედანსი მცირდება, ე.ი. გამტარობა ____.", "options": ["სისხლძარღვთა სისტემაში სისხლის მოძრაობას", "მატულობს", "ფორსირებულ სასიცოცხლო ტევადობას", "ფორსირებული ამოსუნთქვის მოცულობას პირველ წამში"], "correct": [1], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 11, "prompt": "გალვანური დენის მეშვეობით სამკურნალო ნივთიერებების ორგანიზმში შეყვანას ეწოდება ____.", "options": ["იძულებითი", "ინფრაბგერა", "ელექტროფორეზი", "თავისუფალი"], "correct": [2], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 12, "prompt": "ელექტროკარდიოგრაფია სწავლობს ____.", "options": ["სითხის მოძრაობას", "სითხის წონასწორობას", "გულის ელექტრულ აქტივობას", "სისხლძარღვთა სისტემაში სისხლის მოძრაობას"], "correct": [2], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 13, "prompt": "ელექტროენცეფალოგრაფია სწავლობს ____.", "options": ["ტვინის ელექტრულ აქტივობას", "სისხლძარღვთა სისტემაში სისხლის მოძრაობას", "სითხის წონასწორობას", "სითხის მოძრაობას"], "correct": [0], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 14, "prompt": "ელექტროკარდიოგრაფიაში გამოიყენება ____.", "options": ["მოძრავი ობიექტის სიჩქარის განსასაზღვრავად", "ერითროციტების სიჩქარის გასაზომად", "გულის დიპოლის მოდელი", "დაბალი ინტენსივობის ულტრაბგერა"], "correct": [2], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 15, "prompt": "წერტილოვანი ბიოპოტენციალები ელექტროკარდიოგრაფიაში იზომება ____.", "options": ["ელექტრული და მაგნიტური ველის დაძაბულობათა პერიოდულ და ურთიერთდაკავშირებულ ცვლილებას", "გულ-მკერდის არეში", "უკუპროპორციულია", "ცნობილი: ზედაპირული, მაკროსტრუქტურული, ელექტროლიტური, იონური, ელექტრონული"], "correct": [1], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 16, "prompt": "მთავარი პიკი ელექტროკარდიოგრამაში (QRS სეგმენტი) განპირობებულია ____.", "options": ["უკუპროპორციულია", "არა-მაიონებელ გამოსხივებას", "მეთოდია", "პარკუჭების დეპოლარიზაციით"], "correct": [3], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 17, "prompt": "ელექტროენცეფალოგრაფია ზომავს ____.", "options": ["შესუნთქული და ამოსუნთქული ჰაერის მოცულობას და/ან სიჩქარეს", "ტვინის აქტივობას", "გამტარში გამავალი ცვლადი დენი და ელექტრონული ნაკადები", "უკუპროპორციულია"], "correct": [1], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 18, "prompt": "ელექტროენცეფალოგრაფიაში ძირითადი ელექტროდების რაოდენობა შეადგენს ____.", "options": ["5-6 ლიტრ სისხლს", "19-ს", "10 მმ/სთ", "4800 მლ"], "correct": [1], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 19, "prompt": "ელექტროენცეფალოგრაფიაში წერტილოვანი ბიოპოტენციალების გაზომვა შემდეგნაირად ხდება : იზომება ____.", "options": ["ატომის შიგნით მიმდინარე პროცესები", "აქტიური (ომური) და რეაქტიული (ტევადური) წინაღობა", "პოტენციალების სხვაობა ამ წერტილსა და ნულოვანი პოტენციალის მქონე წერტილს შორის (ყურის ბიბილო ან ცხვირის წვერი)", "მოძრავი ობიექტის სიჩქარის განსასაზღვრავად"], "correct": [2], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 20, "prompt": "ელექტრომიოგრაფია ზომავს ____.", "options": ["კუნთების აქტივობას", "სითხის მოძრაობას", "ფორსირებულ სასიცოცხლო ტევადობას", "პროპორციულია"], "correct": [0], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 21, "prompt": "ორი ტიპის ელექტრომიოგრაფია არსებობს ____.", "options": ["არ მოქმედებს", "ულტრაბგერა", "ისეთ დინებას, რომლის დროსაც სითხის ფენები ერთმანეთში ირევა", ": ნემსის და ზედაპირული"], "correct": [3], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 22, "prompt": "ორი ტიპის ელექტრომიოგრამები არსებობს ____.", "options": ["ფოტონი", "ტვინის აქტივობას", "ერითროციტების სიჩქარის გასაზომად", ": ამპლიტუდის და სიხშირეების"], "correct": [3], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 23, "prompt": "რხევას ეწოდება ____.", "options": ["ისეთ რხევას, რომელიც წარმოიშობა ისეთ მერხევ სისტემაში, რომელიც თვითონ არეგულირებს დახარჯული ენერგიის პერიოდულ შევსებას საკუთარი წყაროდან", "კუნთების აქტივობას", "პოტენციალების სხვაობა ამ წერტილსა და ნულოვანი პოტენციალის მქონე წერტილს შორის (ყურის ბიბილო ან ცხვირის წვერი)", "ჰარმონიული, თუ მისი მახასიათებელი ფიზიკური სიდიდე სინუსის და კოსინუსის კანონით იცვლება"], "correct": [3], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 24, "prompt": "რხევას, რომელიც შიგა ძალების მოქმედებით აღიძვრება სისტემაში მისი წონასწორობის მდებარეობიდან გამოყვანის შემდეგ, ეწოდება ____.", "options": ["ინფრაბგერა", "ულტრაბგერა", "თავისუფალი", "ფოტონი"], "correct": [2], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 25, "prompt": "პერიოდულად ცვლადი გარე ძალით გამოწვეულ რხევას ეწოდება ____.", "options": ["ფოტონი", "ელექტროფორეზი", "ულტრაბგერა", "იძულებითი"], "correct": [3], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 26, "prompt": "ავტორხევა ეწოდება ____.", "options": ["პროპორციულია", "უნარი გაუძლონ უფრო დიდ წნევას", "გულ-მკერდის არეში", "ისეთ რხევას, რომელიც წარმოიშობა ისეთ მერხევ სისტემაში, რომელიც თვითონ არეგულირებს დახარჯული ენერგიის პერიოდულ შევსებას საკუთარი წყაროდან"], "correct": [3], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 27, "prompt": "ტალღას ეწოდება ____.", "options": ["ისეთ დინებას, რომლის დროსაც სითხის ფენები ერთმანეთში ირევა", "გრძივი, თუ გარემოს ნაწილაკების რხევა ტალღის გავრცელების მიმართულებას ემთხვევა", "განივი, თუ გარემოს ნაწილაკების რხევა ტალღის გავრცელების მართობულია", "ელექტრული და მაგნიტური ველის დაძაბულობათა პერიოდულ და ურთიერთდაკავშირებულ ცვლილებას"], "correct": [2], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 28, "prompt": "ტალღას ეწოდება ____.", "options": ["ელექტრული და მაგნიტური ველის დაძაბულობათა პერიოდულ და ურთიერთდაკავშირებულ ცვლილებას", "ისეთ დინებას, რომლის დროსაც სითხის ფენები ერთმანეთში ირევა", "გრძივი, თუ გარემოს ნაწილაკების რხევა ტალღის გავრცელების მიმართულებას ემთხვევა", "ჰარმონიული, თუ მისი მახასიათებელი ფიზიკური სიდიდე სინუსის და კოსინუსის კანონით იცვლება"], "correct": [2], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 29, "prompt": "15-20 ჰერცზე ნაკლები სიხშირის რხევებს ეწოდება ____.", "options": ["თავისუფალი", "იძულებითი", "ელექტროფორეზი", "ინფრაბგერა"], "correct": [3], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 30, "prompt": "რხევებს დიაპაზონში 20-1000000 კჰც ეწოდება ____.", "options": ["ულტრაბგერა", "ფოტონი", "თავისუფალი", "იძულებითი"], "correct": [0], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 31, "prompt": "ბგერის ინტენსივობა ბგერის წნევის კვადრატის ____.", "options": ["პოტენციალების სხვაობა ამ წერტილსა და ნულოვანი პოტენციალის მქონე წერტილს შორის (ყურის ბიბილო ან ცხვირის წვერი)", "სითხის მოძრაობას", "შესუნთქული და ამოსუნთქული ჰაერის მოცულობას და/ან სიჩქარეს", "პროპორციულია"], "correct": [3], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 32, "prompt": "ბგერის ინტენსივობა ბგერის სიჩქარის ____.", "options": ["წყაროს სიხშირეზე ნაკლები", "უკუპროპორციულია", "პროპორციულია", "პოტენციალების სხვაობა ამ წერტილსა და ნულოვანი პოტენციალის მქონე წერტილს შორის (ყურის ბიბილო ან ცხვირის წვერი)"], "correct": [1], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 33, "prompt": "ბგერის ინტენსივობა გარემოს სიმკვრივის ____.", "options": ["კუნთების აქტივობას", "ფორსირებულ სასიცოცხლო ტევადობას", "უკუპროპორციულია", "პარკუჭების დეპოლარიზაციით"], "correct": [2], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 34, "prompt": "დოპლერის ეფექტი გამოიყენება ____.", "options": ["დაბალი ინტენსივობის ულტრაბგერა", "მოძრავი ობიექტის სიჩქარის განსასაზღვრავად", "გულის დიპოლის მოდელი", "ერითროციტების სიჩქარის გასაზომად"], "correct": [1], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 35, "prompt": "თუ ბგერის წყარო ჩვენსკენ მოძრაობს, მაშინ გაზომილი ბგერის სიხშირე იქნება ____.", "options": ["წყაროს სიხშირეზე მეტი", "იქ, სადაც სიჩქარე ნაკლებია და პირიქით", "დენის ძალის კვადრატის, წინაღობისა და დენის დინების დროისა", "გრძივი, თუ გარემოს ნაწილაკების რხევა ტალღის გავრცელების მიმართულებას ემთხვევა"], "correct": [0], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 36, "prompt": "თუ ბგერის წყარო გვშორდება, მაშინ გაზომილი ბგერის სიხშირე იქნება ____.", "options": ["მატულობს", "წყაროს სიხშირეზე ნაკლები", "არ გამოიყენება", "გულის დიპოლის მოდელი"], "correct": [1], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 37, "prompt": "მედიცინაში დოპლერის ეფექტი გამოიყენება ____.", "options": ["ერითროციტების სიჩქარის გასაზომად", "დაბალი ინტენსივობის ულტრაბგერა", "მოძრავი ობიექტის სიჩქარის განსასაზღვრავად", "გულის დიპოლის მოდელი"], "correct": [0], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 38, "prompt": "ფიზიოთერაპიაში სამკურნალო მიზნით გამოიყენება ____.", "options": ["მოძრავი ობიექტის სიჩქარის განსასაზღვრავად", "გულის დიპოლის მოდელი", "ერითროციტების სიჩქარის გასაზომად", "დაბალი ინტენსივობის ულტრაბგერა"], "correct": [3], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 39, "prompt": "ულტრაბგერა ____ ნერვული სისტემის კვლევის ჩასატარებლად.", "options": ["ელექტრონულ პოლარიზაციას", "არ გამოიყენება", "წყაროს სიხშირეზე მეტი", "ცნობილი: ზედაპირული, მაკროსტრუქტურული, ელექტროლიტური, იონური, ელექტრონული"], "correct": [1], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 40, "prompt": "ექოსკოპია ტარდება ____.", "options": ["რბილი ქსოვილების და კუნთების გამოსახულების მისაღებად", "წყაროს სიხშირეზე ნაკლები", "უკუპროპორციულია", "არა-მაიონებელ გამოსხივებას"], "correct": [0], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 41, "prompt": "მაგნიტურ ველს ნივთიერებაში განსაზღვრავს ____.", "options": ["უკუპროპორციულია", "ტვინის ელექტრულ აქტივობას", "კუნთების აქტივობას", "ატომებში ელექტრონების მაგნიტური ველები"], "correct": [3], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 42, "prompt": "ატომში ელექტრონი ქმნის ____.", "options": ["სპინურ და ორბიტულ მაგნიტურ ველებს", "პოლარიზაციის ელექტრომამოძრავებელი ძალა (ემძ)", "არ იყენებენ", "გულის ელექტრულ აქტივობას"], "correct": [0], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 43, "prompt": "ელექტრომაგნიტური ტალღა ეწოდება ____.", "options": ["ჰარმონიული, თუ მისი მახასიათებელი ფიზიკური სიდიდე სინუსის და კოსინუსის კანონით იცვლება", "გრძივი, თუ გარემოს ნაწილაკების რხევა ტალღის გავრცელების მიმართულებას ემთხვევა", "ელექტრული და მაგნიტური ველის დაძაბულობათა პერიოდულ და ურთიერთდაკავშირებულ ცვლილებას", "განივი, თუ გარემოს ნაწილაკების რხევა ტალღის გავრცელების მართობულია"], "correct": [2], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 44, "prompt": "ელექტრომაგნიტური ველის კვანტს ეწოდება ____.", "options": ["ფოტონი", "იძულებითი", "ელექტროფორეზი", "ულტრაბგერა"], "correct": [0], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 45, "prompt": "ელექტრომაგნიტური ველის ტალღებს ____ ბგერითი ტალღები.", "options": ["არ წარმოადგენს", "სითხის წონასწორობას", "უკუპროპორციულია", "არ არის"], "correct": [0], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 46, "prompt": "ენდოსკოპია ოპტიკური ხელსაწყოებით ღრუ და მილოვანი ორგანოების გამოკვლევის ____.", "options": ["არ წარმოადგენს", "არ წამოადგენს", "მეთოდია", "ინფრაბგერა"], "correct": [2], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 47, "prompt": "რენტგენული გამოსხივების დიაპაზონია ____.", "options": ["70 %-ს", "0.01-100 ანგსტრემის ფარგლებში", "10 მმ/სთ", "5-10 მ/წმ"], "correct": [1], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 48, "prompt": "ლაზერი არის ____.", "options": ["მოწყობილობა, რომელიც გარდაქმნის ტუმბვის ენერგიას კოჰერენტულ, მონოქრომატულ, პოლარიზებულ და მიმართულ სინათლის სხივად", "არ გამოიყენება", "ფორსირებული ამოსუნთქვის მოცულობას პირველ წამში", "უნარი გაუძლონ უფრო დიდ წნევას"], "correct": [0], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 49, "prompt": "გამა სხივები ბირთვული წარმოშობის ____.", "options": ["0.3-0.5 მ/წმ", "არის", "3000 მლ", "500 მლ"], "correct": [1], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 50, "prompt": "რენტგენულ სხივებს წარმოქმნის ____.", "options": ["პროპორციულია", "უკუპროპორციულია", "გრძივი, თუ გარემოს ნაწილაკების რხევა ტალღის გავრცელების მიმართულებას ემთხვევა", "ატომის შიგნით მიმდინარე პროცესები"], "correct": [3], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 51, "prompt": "რადიოტალღებს წარმოქმნის ____.", "options": ["გამტარში გამავალი ცვლადი დენი და ელექტრონული ნაკადები", "უკუპროპორციულია", "ბოჭკოვან ოპტიკას", "ტურბულენტურია"], "correct": [0], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 52, "prompt": "ლაზერს ____ ორგანების გამოსახულების მისაღებად.", "options": ["ხდება", "არ იყენებენ", "გულის ელექტრულ აქტივობას", "არ გამოიყენება"], "correct": [1], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 53, "prompt": "რენტგენული სხივები წარმოადგენს ____.", "options": ["მაიონებელ გამოსხივებას", "ელექტროფორეზი", "პროპორციულია", "ცნობილი: ზედაპირული, მაკროსტრუქტურული, ელექტროლიტური, იონური, ელექტრონული"], "correct": [0], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 54, "prompt": "ინფრაწითელი სხივები წარმოადგენს ____.", "options": ["არა-მაიონებელ გამოსხივებას", "იძულებითი", "აქტიური (ომური) და რეაქტიული (ტევადური) წინაღობა", "სითხის წონასწორობას"], "correct": [0], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 55, "prompt": "ენდოსკოპია იყენებს ____.", "options": ["თავისუფალი", "ბოჭკოვან ოპტიკას", "ერითროციტების სიჩქარის გასაზომად", "ტვინის აქტივობას"], "correct": [1], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 56, "prompt": "პერიოდულობა ____ ლაზერის აუცილებელი თვისება.", "options": ["უკუპროპორციულია", "ფოტონი", "არ არის", "ისეთ რხევას, რომელიც წარმოიშობა ისეთ მერხევ სისტემაში, რომელიც თვითონ არეგულირებს დახარჯული ენერგიის პერიოდულ შევსებას საკუთარი წყაროდან"], "correct": [2], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 57, "prompt": "რენტგენული გამოსხივება ____ არა-მაიონებელი.", "options": ["პროპორციულია", "წყაროს სიხშირეზე ნაკლები", "უკუპროპორციულია", "არ არის"], "correct": [3], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 58, "prompt": "უწყვეტობის განტოლების თანახმად სხვადასხვა განივკვეთების მქონე მილში იდეალური სითხის დინების სიჩქარე განივკვეთის ფართობის ____.", "options": ["სტოქსის ფორმულით", "პოლარიზაციის ელექტრომამოძრავებელი ძალა (ემძ)", "ბოჭკოვან ოპტიკას", "უკუპროპორციულია"], "correct": [3], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 59, "prompt": "იდეალური ეწოდება უკუმშვად სითხეს, რომელშიც ხახუნის ძალები (სიბლანტე) ____.", "options": ["უკუპროპორციულია", "არ მოქმედებს", "პირდაპირპროპორციულია", "მუდმივი ნაკადის ნებისმიერი განივკვეთისთვის"], "correct": [1], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 60, "prompt": "ჰემოდინამიკა სწავლობს ____.", "options": ["სითხის წონასწორობას", "ტვინის ელექტრულ აქტივობას", "სითხის მოძრაობას", "სისხლძარღვთა სისტემაში სისხლის მოძრაობას"], "correct": [3], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 61, "prompt": "ჰიდროსტატიკა სწავლობს ____.", "options": ["გულის ელექტრულ აქტივობას", "სითხის წონასწორობას", "სითხის მოძრაობას", "სისხლძარღვთა სისტემაში სისხლის მოძრაობას"], "correct": [1], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 62, "prompt": "ჰიდროდინამიკა სწავლობს ____.", "options": ["სითხის წონასწორობას", "ტვინის ელექტრულ აქტივობას", "სითხის მოძრაობას", "სისხლძარღვთა სისტემაში სისხლის მოძრაობას"], "correct": [2], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 63, "prompt": "ბერნულის განტოლების თანახმად იდეალური სითხის სტაციონალური დინებისას წნევისა და კინეტიკური და პოტენციური ენერგიების სიმკვრივის ჯამი რჩება ____.", "options": ["დაბალი ინტენსივობის ულტრაბგერა", "მუდმივი ნაკადის ნებისმიერი განივკვეთისთვის", "გულ-მკერდის არეში", "კუნთების აქტივობას"], "correct": [1], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 64, "prompt": "ბერნულის წესის თანახმად ჰორიზონტალურ მილში მოძრავი არაბლანტი სითხის წნევა მეტია ____.", "options": ["არის", "არ გამოიყენება", "მოწყობილობა, რომელიც გარდაქმნის ტუმბვის ენერგიას კოჰერენტულ, მონოქრომატულ, პოლარიზებულ და მიმართულ სინათლის სხივად", "იქ, სადაც სიჩქარე ნაკლებია და პირიქით"], "correct": [3], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 65, "prompt": "პუაზეილის ფორმულის თანახმად დროის ერთეულში მილიდან გასული სითხის მოცულობა V მილის რადიუსის მეოთხე ხარისხის ____.", "options": ["სპინურ და ორბიტულ მაგნიტურ ველებს", "პროპორციულია", "გულ-მკერდის არეში", "ხდება"], "correct": [1], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 66, "prompt": "პუაზეილის ფორმულის თანახმად დროის ერთეულში მილიდან გასული სითხის მოცულობა V სითხის სიბლანტის ____.", "options": ["მეთოდია", "არ არის", ": ამპლიტუდის და სიხშირეების", "უკუპროპორციულია"], "correct": [3], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 67, "prompt": "პუაზეილის ფორმულის თანახმად დროის ერთეულში მილიდან გასული სითხის მოცულობა V მილის სიგრძის ____.", "options": ["უკუპროპორციულია", "ზედაპირულ პოლარიზაციას", "ბოჭკოვან ოპტიკას", "მეთოდია"], "correct": [0], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 68, "prompt": "პუაზეილის ფორმულის თანახმად დროის ერთეულში მილიდან გასული სითხის მოცულობა V მილის თავსა და ბოლოში წნევის სხვაობის ____.", "options": ["პირდაპირპროპორციულია", "ფოტონი", "არა-მაიონებელ გამოსხივებას", "პროპორციულია"], "correct": [3], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 69, "prompt": "ლამინარული ეწოდება ისეთ დინებას, რომლის დროსაც სითხის ფენების ერთმანეთში არევა არ ____.", "options": ["გულის დიპოლის მოდელი", "პარკუჭების დეპოლარიზაციით", "რბილი ქსოვილების და კუნთების გამოსახულების მისაღებად", "ხდება"], "correct": [3], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 70, "prompt": "ტურბულენტური ეწოდება ____.", "options": ["განივი, თუ გარემოს ნაწილაკების რხევა ტალღის გავრცელების მართობულია", "ისეთ დინებას, რომლის დროსაც სითხის ფენები ერთმანეთში ირევა", "გრძივი, თუ გარემოს ნაწილაკების რხევა ტალღის გავრცელების მიმართულებას ემთხვევა", "ელექტრული და მაგნიტური ველის დაძაბულობათა პერიოდულ და ურთიერთდაკავშირებულ ცვლილებას"], "correct": [1], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 71, "prompt": "თუ Re<2000, დინება ყოველთვის ლამინარულია, ხოლო თუ Re>3000, დინება ტურბულენტური ____.", "options": ["იქ, სადაც სიჩქარე ნაკლებია და პირიქით", "არ იყენებენ", "ხდება", "დაბალი ინტენსივობის ულტრაბგერა"], "correct": [2], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 72, "prompt": "ნორმაში გული ერთ წუთში გადატუმბავს ____.", "options": ["4800 მლ", "5-6 ლიტრ სისხლს", "1300 მლ", "500 მლ"], "correct": [1], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 73, "prompt": "პულსური ტალღის სიჩქარე დაახლოებით არის ____.", "options": ["1300 მლ", "5-10 მ/წმ", "3000 მლ", "0.3-0.5 მ/წმ"], "correct": [1], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 74, "prompt": "სისხლის დინების სიჩქარე დაახლოებით არის ____.", "options": ["5-10 მ/წმ", "1300 მლ", "0.3-0.5 მ/წმ", "3000 მლ"], "correct": [2], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 75, "prompt": "ერითროციტების დალექვის სიჩქარის (ედს) ნორმალური მნიშვნელობა შეადგენს ____.", "options": ["10 მმ/სთ", "5-6 ლიტრ სისხლს", "0.01-100 ანგსტრემის ფარგლებში", "1300 მლ"], "correct": [0], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 76, "prompt": "სისხლის სიბლანტის გამოანგარიშება შესაძლებელია ____.", "options": ["უკუპროპორციულია", "ცნობილი: ზედაპირული, მაკროსტრუქტურული, ელექტროლიტური, იონური, ელექტრონული", "არ წამოადგენს", "სტოქსის ფორმულით"], "correct": [3], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 77, "prompt": "სტოქსის ფორმულის თანახმად პატარა ბურთულას სითხეში ვარდნის სიჩქარე მისი რადიუსის კვადრატის ____.", "options": ["გულის დიპოლის მოდელი", "პროპორციულია", "გულის ელექტრულ აქტივობას", "წყაროს სიხშირეზე მეტი"], "correct": [1], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 78, "prompt": "სტოქსის ფორმულის თანახმად პატარა ბურთულას სითხეში ვარდნის სიჩქარე სითხის სიბლანტის ____.", "options": ["ზედაპირულ პოლარიზაციას", "ფორსირებულ სასიცოცხლო ტევადობას", "უკუპროპორციულია", "გრძივი, თუ გარემოს ნაწილაკების რხევა ტალღის გავრცელების მიმართულებას ემთხვევა"], "correct": [2], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 79, "prompt": "ლაპლასის კანონის თანახმად უფრო წვრილ სისხლძარღვებს აქვთ ____.", "options": ["არ გამოიყენება", "უკუპროპორციულია", "ბოჭკოვან ოპტიკას", "უნარი გაუძლონ უფრო დიდ წნევას"], "correct": [3], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 80, "prompt": "სისტოლური წნევის გაზომვის დროს სისხლის დინება ____.", "options": ["ხდება", "ტურბულენტურია", "იქ, სადაც სიჩქარე ნაკლებია და პირიქით", "განივი, თუ გარემოს ნაწილაკების რხევა ტალღის გავრცელების მართობულია"], "correct": [1], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 81, "prompt": "ფილტვების სასიცოცხლო ტევადობა დაახლოებით არის ____.", "options": ["0.3-0.5 მ/წმ", "5-10 მ/წმ", "1300 მლ", "4800 მლ"], "correct": [3], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 82, "prompt": "შესუნთქვის სარეზერვო მოცულობა დაახლოებით არის ____.", "options": ["500 მლ", "1300 მლ", "3000 მლ", "არის"], "correct": [2], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 83, "prompt": "ადამიანის სასუნთქი მოცულობა დაახლოებით არის ____.", "options": ["0.3-0.5 მ/წმ", "500 მლ", "3000 მლ", "1300 მლ"], "correct": [1], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 84, "prompt": "ამოსუნთქვის სარეზერვო მოცულობა დაახლოებით არის ____.", "options": ["4800 მლ", "1300 მლ", "არის", "5-10 მ/წმ"], "correct": [1], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 85, "prompt": "სპირომეტრია ზომავს ____.", "options": ["არ არის", "ფორსირებული ამოსუნთქვის მოცულობას პირველ წამში", "შესუნთქული და ამოსუნთქული ჰაერის მოცულობას და/ან სიჩქარეს", "პოტენციალების სხვაობა ამ წერტილსა და ნულოვანი პოტენციალის მქონე წერტილს შორის (ყურის ბიბილო ან ცხვირის წვერი)"], "correct": [2], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 86, "prompt": "სპირომეტრი გენერირებს ____.", "options": ["უკუპროპორციულია", "ჰაერის მოცულობის დროზე დამოკიდებულების და ჰაერის სიჩქარის ჰაერის მოცულობაზე დამოკიდებულების გრაფიკებს", "გრძივი, თუ გარემოს ნაწილაკების რხევა ტალღის გავრცელების მიმართულებას ემთხვევა", "განივი, თუ გარემოს ნაწილაკების რხევა ტალღის გავრცელების მართობულია"], "correct": [1], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 87, "prompt": "სპირომეტრიაში FVC აღნიშნავს ____.", "options": ["ფორსირებულ სასიცოცხლო ტევადობას", ": ნემსის და ზედაპირული", "ფოტონი", "პოლარიზაციის ელექტრომამოძრავებელი ძალა (ემძ)"], "correct": [0], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 88, "prompt": "სპირომეტრიაში FEV1 აღნიშნავს ____.", "options": ["დაბალი ინტენსივობის ულტრაბგერა", "პოტენციალების სხვაობა ამ წერტილსა და ნულოვანი პოტენციალის მქონე წერტილს შორის (ყურის ბიბილო ან ცხვირის წვერი)", "ფორსირებული ამოსუნთქვის მოცულობას პირველ წამში", "არ არის"], "correct": [2], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 89, "prompt": "სპირომეტრიაში ტიფნოს ინდექსის (FEV1/FVC) ნორმალური მნიშვნელობა 65 წლამდე ასაკის პირებისთვის უდრის ____.", "options": ["1300 მლ", "5-6 ლიტრ სისხლს", "1 ნ/კლ", "70 %-ს"], "correct": [3], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}, {"page": 90, "prompt": "სპირომეტრიაში ტიფნოს ინდექსის (FEV1/FVC) ნორმალური მნიშვნელობა 65 წლის ზემოთ ასაკის პირებისთვის უდრის ____.", "options": ["70 %-ს", "0.01-100 ანგსტრემის ფარგლებში", "65 %-ს", "10 მმ/სთ"], "correct": [2], "required": 1, "note": "მონიშნეთ 1 სწორი პასუხი."}];
+const OVERRIDES = {};
 
-const state = {
-  shuffle: false,
-  locked: false,
-  order: [],
-  answers: {}
-};
-
-function _escapeHtml(s) {
-  return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;");
+function normalizeComboString(value) {
+  return String(value || '').replace(/\s*,\s*/g, ', ').replace(/\s+/g, ' ').trim();
 }
 
-function initOrder(){
-  state.order = Array.from({length: QUESTIONS.length}, (_,i)=>i);
-  if(state.shuffle) state.order.sort(()=>Math.random()-0.5);
-}
 
-function loadState(){
-  try{
-    const saved = JSON.parse(localStorage.getItem("si_quiz_state_v6")||"null");
-    if(saved && saved.answers) {
-      state.shuffle=!!saved.shuffle;
-      state.locked=!!saved.locked;
-      state.answers=saved.answers||{};
-      state.order=Array.isArray(saved.order)? saved.order : [];
-    }
-  }catch(e){}
-  if(!state.order.length) initOrder();
-}
-
-function saveState(){
-  localStorage.setItem("si_quiz_state_v6", JSON.stringify({
-    shuffle: state.shuffle,
-    locked: state.locked,
-    order: state.order,
-    answers: state.answers
-  }));
-}
-
-function toggleShuffle(){
-  state.shuffle=!state.shuffle;
-  initOrder();
-  saveState();
-  render();
-}
-
-function resetQuiz(){
-  if(!confirm("გსურთ ტესტის განულება?")) return;
-  state.locked=false;
-  state.answers={};
-  initOrder();
-  document.getElementById("result").textContent="ჯერ არ გაქვს შედეგი.";
-  document.getElementById("review").classList.remove("show");
-  saveState();
-  render();
-}
-
-function onAnswer(qId, select){
-  if(state.locked) return;
-  const inputs = Array.from(document.querySelectorAll(`input[name="q_${qId}"]`));
-  if(select===1){
-    const checked = inputs.find(i=>i.checked);
-    state.answers[qId] = checked ? Number(checked.value) : null;
-  } else {
-    const checked = inputs.filter(i=>i.checked).map(i=>Number(i.value));
-    if(checked.length>select){
-      const last = checked[checked.length-1];
-      const el = inputs.find(i=>Number(i.value)===last);
-      if(el) el.checked=false;
-      checked.pop();
-      alert("დასაშვებია მაქსიმუმ "+select+" პასუხი.");
-    }
-    state.answers[qId] = checked;
+function fixOneBasedCorrect(correct, size) {
+  if (!Array.isArray(correct) || !correct.length) return correct;
+  const hasOutOfRange = correct.some((v) => v < 0 || v >= size);
+  const isOneBased = correct.every((v) => Number.isInteger(v) && v > 0 && v <= size);
+  if (hasOutOfRange && isOneBased) {
+    return correct.map((v) => v - 1);
   }
-  saveState();
-  updateProgress();
+  return correct;
 }
 
-function updateProgress(){
-  const total=QUESTIONS.length;
-  let answered=0;
-  for(let i=0;i<total;i++) {
-    const a = state.answers[String(i)];
-    if(a==null) continue;
-    if(Array.isArray(a) && a.length===0) continue;
-    answered++;
+function remapCorrect(originalCorrect, originalOptions, newOptions, comboRaw) {
+  if (!Array.isArray(originalCorrect) || !originalCorrect.length) return originalCorrect;
+  const mapped = new Set();
+
+  originalCorrect.forEach((oldIdx) => {
+    const oldText = normalizeComboString(originalOptions[oldIdx] || '');
+    if (oldText) {
+      const exactIndex = newOptions.findIndex(
+        (opt) => normalizeComboString(opt) === oldText
+      );
+      if (exactIndex >= 0) mapped.add(exactIndex);
+    }
+
+    const oldCombos =
+      (originalOptions[oldIdx] || '').match(/[IVXLCDM]+(?:\s*,\s*[IVXLCDM]+)+/g) || [];
+    if (oldCombos.length) {
+      const combo = normalizeComboString(oldCombos[0]);
+      const comboIndex = newOptions.findIndex(
+        (opt) => normalizeComboString(opt) === combo
+      );
+      if (comboIndex >= 0) mapped.add(comboIndex);
+    }
+  });
+
+  if (mapped.size) return Array.from(mapped);
+
+  if (Array.isArray(comboRaw) && comboRaw.length) {
+    const oneBasedCombo = originalCorrect.every(
+      (v) => Number.isInteger(v) && v > 0 && v <= comboRaw.length
+    );
+    if (oneBasedCombo) {
+      originalCorrect.forEach((v) => {
+        const combo = normalizeComboString(comboRaw[v - 1] || '');
+        const comboIndex = newOptions.findIndex(
+          (opt) => normalizeComboString(opt) === combo
+        );
+        if (comboIndex >= 0) mapped.add(comboIndex);
+      });
+    }
   }
-  const pct = total? Math.round((answered/total)*100):0;
-  document.getElementById("progress").style.width = pct+"%";
-  document.getElementById("progressTxt").textContent = `შევსებული: ${answered}/${total} (${pct}%)`;
+
+  if (mapped.size) return Array.from(mapped);
+  return fixOneBasedCorrect(originalCorrect, newOptions.length);
 }
 
-function _norm(ans){ if(ans==null) return []; if(Array.isArray(ans)) return ans.map(Number).sort((a,b)=>a-b); return [Number(ans)]; }
-function _keyArr(q){ const k=q.answerKey; if(k==null) return []; if(Array.isArray(k)) return k.map(Number).sort((a,b)=>a-b); return [Number(k)]; }
-function _eq(a,b){ if(a.length!==b.length) return false; for(let i=0;i<a.length;i++) if(a[i]!==b[i]) return false; return true; }
-function _gradeOne(q, userAns){ const k=_keyArr(q); const ua=_norm(userAns); return {ok:_eq(k,ua), k, ua}; }
+function mergeOptionFragments(options) {
+  if (!Array.isArray(options)) return options;
+  const merged = [];
+  let buffer = '';
 
-function _clearMarks(){
-  document.querySelectorAll(".opt").forEach(el=>el.classList.remove("correct","wrong","missed"));
+  const startsNewOption = (text) => /^[IVXLCDM]+\./.test(text) || /^\d+\./.test(text);
+  const isContinuation = (prev, next) => {
+    if (!prev || !next) return false;
+    const prevTrim = prev.trim();
+    const nextTrim = next.trim();
+    if (!prevTrim || !nextTrim) return false;
+    if (startsNewOption(nextTrim)) return false;
+    const prevEndsSentence = /[.;?]$/.test(prevTrim);
+    const prevLong = prevTrim.length >= 18;
+    const nextShort = nextTrim.length <= 14;
+    if (!prevEndsSentence && prevLong && nextShort) return true;
+    if (/[),\]]$/.test(prevTrim) && !prevEndsSentence) return true;
+    if (/(^|\s)და$/.test(prevTrim) || /(^|\s)ან$/.test(prevTrim)) return true;
+    return false;
+  };
+  const shouldJoin = (prev, next) => {
+    if (!prev) return false;
+    if (startsNewOption(next)) return false;
+    const nextTrim = next.trim();
+    if (nextTrim === '/' || nextTrim.startsWith('/') || nextTrim.startsWith('(') || nextTrim.startsWith(')')) {
+      return true;
+    }
+    if (nextTrim.startsWith('\u10d3\u10d0 ') || nextTrim.startsWith('\u10d0\u10dc ')) return true;
+    if (/[/(-]$/.test(prev)) return true;
+    if (prev.endsWith(':')) return true;
+    if (isContinuation(prev, next)) return true;
+    return false;
+  };
+
+  const flush = () => {
+    if (buffer) merged.push(buffer.trim());
+    buffer = '';
+  };
+
+  options.forEach((opt) => {
+    const text = String(opt || '').trim();
+    if (!text) return;
+    if (!buffer) {
+      buffer = text;
+      if (buffer.endsWith(';')) flush();
+      return;
+    }
+    if (shouldJoin(buffer, text)) {
+      buffer = `${buffer} ${text}`.trim();
+      if (buffer.endsWith(';')) flush();
+      return;
+    }
+    flush();
+    buffer = text;
+    if (buffer.endsWith(';')) flush();
+  });
+  flush();
+
+  return merged;
 }
 
-function _applyMarks(){
-  _clearMarks();
-  for(let i=0;i<QUESTIONS.length;i++){
-    const qId=String(i);
-    const g=_gradeOne(QUESTIONS[i], state.answers[qId]);
-    const opts=Array.from(document.querySelectorAll(`label.opt[data-qid="${qId}"]`));
-    const uaSet=new Set(g.ua.map(String));
-    const kSet=new Set(g.k.map(String));
-    opts.forEach(lab=>{
-      const oid=lab.dataset.oid;
-      const chosen=uaSet.has(oid);
-      const correct=kSet.has(oid);
-      if(correct) lab.classList.add("correct");
-      if(chosen && !correct) lab.classList.add("wrong");
-      if(!chosen && correct) lab.classList.add("missed");
-      const inp=lab.querySelector("input"); if(inp) inp.disabled=true;
+function normalizeQuestion(q) {
+  if (!Array.isArray(q.options) || q.options.length === 0) return;
+
+  const originalCorrect = Array.isArray(q.correct) ? q.correct.slice() : [];
+  const originalOptions = q.options.slice();
+  if (!q.noMerge) {
+    q.options = mergeOptionFragments(q.options);
+  }
+  const statementOptions = [];
+  const comboOptions = [];
+  const comboRaw = [];
+  const normalOptions = [];
+  const promptCombos = [];
+
+  if (q.prompt) {
+    const lines = String(q.prompt).split('\n');
+    lines.forEach((line) => {
+      const trimmed = line.trim();
+      const combos = trimmed.match(/[IVXLCDM]+(?:\s*,\s*[IVXLCDM]+)+/g) || [];
+      combos.forEach((combo) => {
+        promptCombos.push(normalizeComboString(combo));
+      });
     });
   }
-}
 
-function _buildReview(){
-  const wrap=document.getElementById("review");
-  const list=document.getElementById("reviewList");
-  list.innerHTML="";
-  for(let i=0;i<QUESTIONS.length;i++) {
-    const q=QUESTIONS[i];
-    const qId=String(i);
-    const hasAns = state.answers[qId]!=null && !(Array.isArray(state.answers[qId]) && state.answers[qId].length===0);
-    const g=_gradeOne(q, state.answers[qId]);
-    const statusTxt = !hasAns ? "⚠️ უპასუხოდ" : (g.ok ? "✅ სწორია" : "❌ არასწორია");
-    const statusCls = !hasAns ? "" : (g.ok ? "ok" : "bad");
-    const ua=_norm(state.answers[qId]).map(x=>x+1);
-    const ka=_keyArr(q).map(x=>x+1);
+  originalOptions.forEach((opt, idx) => {
+    const text = String(opt || '').trim();
+    const hasStatement = /^\s*[IVXLCDM]+\./.test(text);
+    const comboMatches = text.match(/[IVXLCDM]+(?:\s*,\s*[IVXLCDM]+)+/g) || [];
+    const normalizedCombos = comboMatches.map(normalizeComboString);
 
-    const item=document.createElement("div");
-    item.className="reviewItem";
-    item.innerHTML = `
-      <div class="top">
-        <div>
-          <div class="status ${statusCls}">${statusTxt}</div>
-          <div class="small">კითხვა #${i+1}</div>
-        </div>
-        <button class="btn ghost small" type="button" onclick="document.getElementById('qcard_'+${qId}).scrollIntoView({behavior:'smooth', block:'start'})">გადასვლა</button>
-      </div>
-      <div class="txt"><b>${_escapeHtml(q.title || "კითხვა")}</b><br>
-      ${_escapeHtml("შენი პასუხი: " + (hasAns ? (ua.length? ua.join(', ') : "—") : "—"))}<br>
-      ${_escapeHtml("სწორი პასუხი: " + (ka.length? ka.join(', ') : "—"))}</div>`;
-    list.appendChild(item);
-  }
-  wrap.classList.add("show");
-}
+    if (hasStatement) {
+      if (normalizedCombos.length) {
+        const firstComboIndex = text.search(/[IVXLCDM]+(?:\s*,\s*[IVXLCDM]+)+/);
+        const statementText = text.slice(0, firstComboIndex).replace(/[;:,\s]+$/, '');
+        if (statementText) statementOptions.push(statementText);
+        normalizedCombos.forEach((combo) => {
+          comboOptions.push({ text: combo, fromIndex: idx });
+          comboRaw.push(combo);
+        });
+      } else {
+        statementOptions.push(text);
+      }
+      return;
+    }
 
-function _saveResult(name, score, max, pct){
-  const key="anatomy_leaderboard_v1";
-  let data=JSON.parse(localStorage.getItem(key) || "[]");
-  data.push({name, score, max, pct, date:new Date().toLocaleString()});
-  data.sort((a,b)=>b.pct-a.pct);
-  data=data.slice(0,10);
-  localStorage.setItem(key, JSON.stringify(data));
-}
+    const normalizedText = normalizeComboString(text);
+    const isComboOnly = normalizedCombos.length === 1 && normalizedCombos[0] === normalizedText;
+    if (isComboOnly) {
+      comboOptions.push({ text: normalizedCombos[0], fromIndex: idx });
+      comboRaw.push(normalizedCombos[0]);
+      return;
+    }
 
-function loadLeaderboard(){
-  const ul=document.getElementById("leaderboard");
-  ul.innerHTML="";
-  const data=JSON.parse(localStorage.getItem("anatomy_leaderboard_v1") || "[]");
-  if(!data.length) {
-    ul.innerHTML = `<li><span class="small">ჯერ არავის ჩაუბარებია.</span></li>`;
+    normalOptions.push({ text, fromIndex: idx });
+  });
+
+  if (statementOptions.length >= 2 && comboOptions.length >= 2 && normalOptions.length === 0) {
+    const promptHasStatements = /(^|\n)\s*[IVXLCDM]+\./.test(q.prompt || '');
+    if (!promptHasStatements) {
+      const joinedStatements = statementOptions.join('\n');
+      q.prompt = q.prompt ? `${q.prompt}\n${joinedStatements}` : joinedStatements;
+    }
+
+    const comboList = [];
+    promptCombos.forEach((combo) => {
+      if (!comboList.includes(combo)) comboList.push(combo);
+    });
+    comboOptions.forEach((opt) => {
+      if (!comboList.includes(opt.text)) comboList.push(opt.text);
+    });
+    q.options = comboList.length ? comboList : comboOptions.map((opt) => opt.text);
+
+    q.correct = remapCorrect(originalCorrect, originalOptions, q.options, comboRaw);
+    q.correct = fixOneBasedCorrect(q.correct, q.options.length);
     return;
   }
-  data.forEach((r,i)=>{
-    const li=document.createElement("li");
-    li.innerHTML = `<span>${i+1}. ${_escapeHtml(r.name)} — ${r.score}/${r.max} (${r.pct}%)</span><span class="small">${r.date}</span>`;
-    ul.appendChild(li);
-  });
-}
 
-function clearLeaderboard(){
-  if(!confirm("ლიდერბორდის გასუფთავება გსურთ?")) return;
-  localStorage.removeItem("anatomy_leaderboard_v1");
-  loadLeaderboard();
-}
-
-function finish(){
-  const name=(document.getElementById("username").value||"").trim();
-  if(!name){ alert("შეიყვანეთ სახელი და გვარი"); return; }
-
-  let correct=0, wrong=0, unanswered=0;
-  for(let i=0;i<QUESTIONS.length;i++) {
-    const qId=String(i);
-    const ans=state.answers[qId];
-    if(ans==null || (Array.isArray(ans) && ans.length===0)){ unanswered++; continue; }
-    const g=_gradeOne(QUESTIONS[i], ans);
-    if(g.ok) correct++; else wrong++;
+  if (promptCombos.length && comboOptions.length) {
+    const comboList = [];
+    promptCombos.forEach((combo) => {
+      if (!comboList.includes(combo)) comboList.push(combo);
+    });
+    comboOptions.forEach((opt) => {
+      if (!comboList.includes(opt.text)) comboList.push(opt.text);
+    });
+    q.options = comboList;
+    q.correct = remapCorrect(originalCorrect, originalOptions, q.options, comboRaw);
+    q.correct = fixOneBasedCorrect(q.correct, q.options.length);
   }
-  const total=QUESTIONS.length;
-  const pct = total ? Math.round((correct/total)*100) : 0;
-  document.getElementById("result").textContent = `ქულა: ${correct} / ${total} (${pct}%) • არასწორი: ${wrong} • უპასუხოდ: ${unanswered}`;
 
-  state.locked=true;
-  saveState();
-  _applyMarks();
-  _buildReview();
-  _saveResult(name, correct, total, pct);
-  loadLeaderboard();
-  document.getElementById("review").scrollIntoView({behavior:"smooth", block:"start"});
+  q.correct = fixOneBasedCorrect(q.correct, q.options.length);
 }
 
-function render(){
-  document.getElementById("shufState").textContent = state.shuffle ? "ჩართ." : "გამორთ.";
-  document.getElementById("totalQ").textContent = QUESTIONS.length;
+QUESTIONS.forEach((q) => {
+  const override = OVERRIDES[q.page];
+  if (override) Object.assign(q, override);
+  normalizeQuestion(q);
+});
 
-  const root=document.getElementById("quiz");
-  root.innerHTML="";
+const quizEl = document.getElementById('quiz');
+const statsEl = document.getElementById('stats');
+const totalEl = document.getElementById('statTotal');
+const answeredEl = document.getElementById('statAnswered');
+const remainingEl = document.getElementById('statRemaining');
+const resultPanel = document.getElementById('resultPanel');
+const resultSummaryEl = document.getElementById('resultSummary');
+const resultPercentEl = document.getElementById('resultPercent');
+const resultCorrectEl = document.getElementById('resultCorrect');
+const resultWrongEl = document.getElementById('resultWrong');
+const resultUnansweredEl = document.getElementById('resultUnanswered');
 
-  state.order.forEach((origIndex, displayIndex)=>{
-    const q=QUESTIONS[origIndex];
-    const qId=String(origIndex);
-    const select=q.select || 1;
+function buildPrompt(q) {
+  const prompt = q && q.prompt ? q.prompt : '';
+  const block = document.createElement('div');
+  block.className = 'q-text';
 
-    const card=document.createElement("div");
-    card.className="card q";
-    card.id="qcard_"+qId;
+  const lines = String(prompt || '').split('\n');
+  let statementBox = null;
+  const optionCombos = new Set();
 
-    const head=document.createElement("div");
-    head.className="qhead";
+  if (q && Array.isArray(q.options)) {
+    q.options.forEach((opt) => {
+      const normalized = normalizeComboString(opt);
+      if (/^[IVXLCDM]+(, [IVXLCDM]+)+$/.test(normalized)) {
+        optionCombos.add(normalized);
+      }
+    });
+  }
 
-    const descHtml = (q.desc && q.desc.length)
-      ? `<div class="qdesc">${q.desc.map(_escapeHtml).join("<br>")}</div>`
-      : ``;
+  const flushStatementBox = () => {
+    if (!statementBox) return;
+    block.appendChild(statementBox);
+    statementBox = null;
+  };
 
-    head.innerHTML=`
-      <div class="qnum">${displayIndex+1}</div>
-      <div style="flex:1">
-        <div class="qtitle">${_escapeHtml(q.title || "კითხვა")}</div>
-        ${descHtml}
-        <div class="qnote">${select===1 ? "მონიშნეთ 1 პასუხი" : ("მონიშნეთ " + select + " პასუხი")}</div>
-      </div>`;
-    card.appendChild(head);
+  const addStatementLine = (line) => {
+    if (!statementBox) {
+      statementBox = document.createElement('div');
+      statementBox.className = 'statement-box';
+    }
+    const statementLine = document.createElement('div');
+    statementLine.className = 'statement-line';
+    statementLine.textContent = line;
+    statementBox.appendChild(statementLine);
+  };
 
-    if(q.warn){
-      const w=document.createElement("div");
-      w.className="warn";
-      w.textContent=q.warn;
-      card.appendChild(w);
+  lines.forEach((line) => {
+    const isStatementStart = /^\s*[IVXLCDM]+\./.test(line);
+    const lineCombos = line.match(/[IVXLCDM]+(?:\s*,\s*[IVXLCDM]+)+/g) || [];
+    const normalizedCombos = lineCombos.map(normalizeComboString);
+    const isAnswerLine = /^\s*[IVXLCDM]+(\s*,\s*[IVXLCDM]+)+/.test(line);
+    const isBlank = !line.trim();
+
+    if (isStatementStart) {
+      flushStatementBox();
+      addStatementLine(line);
+      return;
     }
 
-    if(q.hasDB){
-      const st=document.createElement("div");
-      st.className="sectionTitle";
-      st.textContent="დებულებები";
-      card.appendChild(st);
-
-      const box=document.createElement("div");
-      box.className="stmts";
-      const romans=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX"];
-
-      const stmts = Array.isArray(q.statements) ? q.statements : [];
-      if(!stmts.length){
-        const row=document.createElement("div");
-        row.className="srow";
-        row.innerHTML=`<div class="r">—</div><div class="t">დებულებები ვერ მოიძებნა (შეამოწმე, რომ [DB] სწორ ადგილას არის და დებულებები I. II. III... ცალკე ხაზებად ან ერთ ხაზში რომაულად არის ჩამოწერილი).</div>`;
-        box.appendChild(row);
-      } else {
-        stmts.forEach((t,i)=>{
-          const row=document.createElement("div");
-          row.className="srow";
-          row.innerHTML=`<div class="r">${romans[i]||String(i+1)}.</div><div class="t">${_escapeHtml(t)}</div>`;
-          box.appendChild(row);
-        });
-      }
-      card.appendChild(box);
+    if (isAnswerLine && normalizedCombos.length && normalizedCombos.every((c) => optionCombos.has(c))) {
+      flushStatementBox();
+      return;
     }
 
-    const aTitle=document.createElement("div");
-    aTitle.className="sectionTitle";
-    aTitle.textContent="მოსანიშნი პასუხები";
-    card.appendChild(aTitle);
+    if (isBlank || isAnswerLine) {
+      flushStatementBox();
+      const promptLine = document.createElement('div');
+      promptLine.className = 'prompt-line';
+      promptLine.textContent = line;
+      block.appendChild(promptLine);
+      return;
+    }
 
-    const answers=document.createElement("div");
-    answers.className="answers";
-    const inputType=select===1 ? "radio" : "checkbox";
-    const saved=state.answers[qId];
+    if (statementBox) {
+      addStatementLine(line);
+      return;
+    }
 
-    (q.answers||[]).forEach((opt, oi)=>{
-      const lab=document.createElement("label");
-      lab.className="opt";
-      lab.dataset.qid=qId;
-      lab.dataset.oid=String(oi);
+    const promptLine = document.createElement('div');
+    promptLine.className = 'prompt-line';
+    promptLine.textContent = line;
+    block.appendChild(promptLine);
+  });
 
-      const inp=document.createElement("input");
-      inp.type=inputType;
-      inp.name="q_"+qId;
-      inp.value=String(oi);
-      inp.disabled=state.locked;
+  flushStatementBox();
+  return block;
+}
 
-      if(select===1){
-        if(saved!=null && String(saved)===String(oi)) inp.checked=true;
-      } else {
-        if(Array.isArray(saved) && saved.map(String).includes(String(oi))) inp.checked=true;
-      }
+function render() {
+  const frag = document.createDocumentFragment();
+  QUESTIONS.forEach((q, idx) => {
+    const card = document.createElement('section');
+    card.className = 'question';
+    card.dataset.index = idx;
 
-      inp.addEventListener("change", ()=>onAnswer(qId, select));
+    const head = document.createElement('div');
+    head.className = 'q-head';
 
-      const pref=document.createElement("div");
-      pref.className="prefix";
-      pref.textContent=(oi+1)+")";
+    const num = document.createElement('div');
+    num.className = 'q-num';
+    num.textContent = idx + 1;
 
-      const sp=document.createElement("span");
-      sp.textContent=opt;
+    const note = document.createElement('div');
+    note.className = 'q-note';
+    note.textContent = q.note || '';
 
-      lab.appendChild(inp);
-      lab.appendChild(pref);
-      lab.appendChild(sp);
-      answers.appendChild(lab);
+    head.appendChild(num);
+    head.appendChild(note);
+
+    const text = buildPrompt(q);
+
+    const options = document.createElement('div');
+    options.className = 'options';
+
+    const required = q.required || (q.correct && q.correct.length > 1 ? q.correct.length : 1);
+    const isMulti = required > 1;
+
+    q.options.forEach((opt, optIdx) => {
+      const wrap = document.createElement('label');
+      wrap.className = 'option';
+      wrap.dataset.opt = optIdx;
+
+      const input = document.createElement('input');
+      input.type = isMulti ? 'checkbox' : 'radio';
+      input.name = `q${idx}`;
+      input.value = optIdx;
+
+      const text = document.createElement('span');
+      text.textContent = opt;
+
+      wrap.appendChild(input);
+      wrap.appendChild(text);
+      options.appendChild(wrap);
+
+      const handleChange = () => {
+        if (!isMulti) {
+          options.querySelectorAll('.option').forEach((el) => el.classList.remove('selected'));
+        }
+        wrap.classList.toggle('selected', input.checked);
+        updateStats();
+      };
+
+      input.addEventListener('change', handleChange);
     });
 
-    card.appendChild(answers);
-    root.appendChild(card);
+    card.appendChild(head);
+    card.appendChild(text);
+    card.appendChild(options);
+    frag.appendChild(card);
   });
-
-  updateProgress();
-  loadLeaderboard();
-  if(state.locked) _applyMarks();
+  quizEl.appendChild(frag);
+  updateStats();
 }
 
-loadState();
+function updateStats() {
+  const total = QUESTIONS.length;
+  let answered = 0;
+  document.querySelectorAll('.question').forEach((qEl) => {
+    if (qEl.querySelector('input:checked')) answered++;
+  });
+  const remaining = Math.max(0, total - answered);
+  if (totalEl) totalEl.textContent = total;
+  if (answeredEl) answeredEl.textContent = answered;
+  if (remainingEl) remainingEl.textContent = remaining;
+  statsEl.textContent = `პასუხები: ${answered} / ${total}`;
+}
+
+function checkAnswers() {
+  let correctCount = 0;
+  let graded = 0;
+  let answered = 0;
+
+  document.querySelectorAll('.question').forEach((qEl, qIdx) => {
+    const q = QUESTIONS[qIdx];
+    const opts = Array.from(qEl.querySelectorAll('.option'));
+    const selected = Array.from(qEl.querySelectorAll('input:checked')).map(i => Number(i.value));
+    const correct = Array.isArray(q.correct) ? q.correct : [];
+
+    if (selected.length) answered++;
+
+    opts.forEach(opt => opt.classList.remove('correct', 'incorrect'));
+    qEl.querySelectorAll('.badge').forEach(b => b.remove());
+
+    if (!correct.length) {
+      const badge = document.createElement('span');
+      badge.className = 'badge unknown';
+      badge.textContent = 'უცნობია';
+      qEl.querySelector('.q-head').appendChild(badge);
+      return;
+    }
+
+    graded++;
+    const selectedSet = new Set(selected);
+    const correctSet = new Set(correct);
+    let isCorrect = selectedSet.size === correctSet.size;
+    if (isCorrect) {
+      for (const v of correctSet) {
+        if (!selectedSet.has(v)) { isCorrect = false; break; }
+      }
+    }
+
+    if (isCorrect) correctCount++;
+
+    opts.forEach((opt, idx) => {
+      if (correctSet.has(idx)) opt.classList.add('correct');
+      if (selectedSet.has(idx) && !correctSet.has(idx)) opt.classList.add('incorrect');
+    });
+
+    const badge = document.createElement('span');
+    badge.className = isCorrect ? 'badge good' : 'badge bad';
+    badge.textContent = isCorrect ? 'სწორია' : 'არასწორია';
+    qEl.querySelector('.q-head').appendChild(badge);
+  });
+
+  const total = QUESTIONS.length;
+  const wrongCount = Math.max(0, answered - correctCount);
+  const unanswered = Math.max(0, total - answered);
+  const percent = total ? Math.round((correctCount / total) * 1000) / 10 : 0;
+
+  if (resultPanel) {
+    resultPanel.classList.add('visible');
+    if (resultSummaryEl) resultSummaryEl.textContent = `შენ სწორად უპასუხე ${correctCount}-დან ${total} კითხვაზე`;
+    if (resultPercentEl) resultPercentEl.textContent = `${percent}%`;
+    if (resultCorrectEl) resultCorrectEl.textContent = correctCount;
+    if (resultWrongEl) resultWrongEl.textContent = wrongCount;
+    if (resultUnansweredEl) resultUnansweredEl.textContent = unanswered;
+  }
+
+  const scoreText = graded ? `ქულა: ${correctCount} / ${graded}` : 'ქულა: N/A';
+  statsEl.textContent = scoreText;
+}
+
+function resetQuiz() {
+  document.querySelectorAll('input:checked').forEach(i => i.checked = false);
+  document.querySelectorAll('.option').forEach(opt => opt.classList.remove('correct', 'incorrect', 'selected'));
+  document.querySelectorAll('.badge').forEach(b => b.remove());
+  if (resultPanel) resultPanel.classList.remove('visible');
+  if (resultSummaryEl) resultSummaryEl.textContent = 'შენ სწორად უპასუხე 0-დან 0 კითხვაზე';
+  if (resultPercentEl) resultPercentEl.textContent = '0%';
+  if (resultCorrectEl) resultCorrectEl.textContent = 0;
+  if (resultWrongEl) resultWrongEl.textContent = 0;
+  if (resultUnansweredEl) resultUnansweredEl.textContent = 0;
+  updateStats();
+}
+
+document.getElementById('checkBtn').addEventListener('click', checkAnswers);
+document.getElementById('resetBtn').addEventListener('click', resetQuiz);
+
 render();
 </script>
-
-<button id="toTopBtn" aria-label="ზემოთ ასვლა" title="ზემოთ ასვლა">↑</button>
 </body>
 </html>
